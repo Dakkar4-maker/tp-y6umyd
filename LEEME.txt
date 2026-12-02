@@ -1,0 +1,5 @@
+Terminal ACM - app instalable
+Sube TODOS los archivos de esta carpeta a la raiz de tu sitio (por ejemplo GitHub Pages).
+Abre el enlace en Chrome del movil y pulsa Instalar o Anadir a pantalla de inicio.
+Para actualizar: sustituye los archivos por los de la version nueva. La app se actualiza sola.
+Proyecto de fans sin relacion con Marvel ni Disney. No incluye musica.
