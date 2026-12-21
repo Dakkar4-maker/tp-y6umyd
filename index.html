@@ -285,6 +285,16 @@ body.comfort #bossAl,body.comfort .alertbox{animation:none}
 @keyframes glj{0%{transform:translate(0)}50%{transform:translate(-3px,2px)}100%{transform:translate(3px,-2px)}}@keyframes gls{0%{clip-path:inset(10% 0 60% 0)}33%{clip-path:inset(40% 0 30% 0)}66%{clip-path:inset(75% 0 5% 0)}100%{clip-path:inset(20% 0 50% 0)}}
 body.glitching #app{animation:glb .12s infinite steps(2)}@keyframes glb{0%{transform:translate(0);filter:hue-rotate(0)}50%{transform:translate(4px,-2px) skewX(2deg);filter:hue-rotate(160deg) saturate(2)}100%{transform:translate(-4px,2px);filter:none}}
 body.comfort.glitching #app{animation:none}.glitchbox{border-color:#2affea;color:#2affea;margin-bottom:8px}
+#mtTag{background:repeating-linear-gradient(45deg,#ffd23b 0 8px,#1a1a1a 8px 16px);color:#000;font:bold 13px 'IBM Plex Mono',monospace;padding:2px 8px;margin-right:10px;white-space:nowrap;text-shadow:0 0 2px #ffd23b}
+body.maint #main{filter:contrast(1.05)}body.maint #app::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,74,42,.025) 0 1px,transparent 1px 4px);z-index:30}
+#crashOv{position:fixed;inset:0;z-index:97;background:#050200;display:flex;align-items:center;justify-content:center;padding:14px;color:#ff4a2a;font-family:'VT323',monospace}#crashOv.ok{background:rgba(0,10,4,.93);color:#ffc27a}
+.crw{max-width:640px;width:100%;text-align:left}#crashOv.ok .crw{text-align:center}.crt div{font-size:20px;margin:2px 0}.crbig{font-size:40px!important;color:#ff4a2a;letter-spacing:2px;animation:glj .2s infinite steps(2)}
+.crb2{margin-top:12px;text-align:center;color:#ffc27a}.hz{background:repeating-linear-gradient(45deg,#ffd23b 0 14px,#1a1a1a 14px 28px);color:#000;font-size:26px;padding:6px;text-shadow:0 0 3px #ffd23b}
+.repc{border-color:#ffd23b}#repOv{position:fixed;inset:0;z-index:92;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:10px}.repw{width:min(560px,96vw)}.rpa{margin:10px 0}
+.rphold{width:100%;margin-top:10px;padding:14px;font-size:22px;touch-action:none;user-select:none}
+.wires{display:grid;grid-template-columns:60px 1fr 60px;gap:6px;height:190px}.wires>div{display:flex;flex-direction:column;justify-content:space-around}.wire{height:30px;background:var(--wc);border:3px solid #0e0803;cursor:pointer}.wire.on{outline:3px solid #fff}#wSvg{width:100%;height:100%}
+.fq{position:relative;height:40px;background:#0e0803;border:2px solid var(--o)}.fqz{position:absolute;top:0;bottom:0;background:rgba(60,255,120,.45)}.fqn{position:absolute;top:-4px;bottom:-4px;width:4px;background:#fff;margin-left:-2px}
+.simon{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:200px;margin:auto}.sbtn{height:80px;background:var(--sc);opacity:.35;border:3px solid #0e0803;cursor:pointer}.sbtn.lit{opacity:1;box-shadow:0 0 18px var(--sc)}
 </style>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#140a03"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -311,15 +321,15 @@ body.comfort.glitching #app{animation:none}.glitchbox{border-color:#2affea;color
 <div id="boot"><canvas id="stars"></canvas><div id="crt"></div><div class="bz" id="bz"><div class="brow"><div id="emb"></div><div id="logo"></div></div><div id="bootTxt"></div><div class="bar" id="bar"></div><div id="press" class="blink">Pulse para acceder</div></div><div id="fanNote">Proyecto de fans · sin relación con Marvel ni Disney</div></div>
 <section id="tivc" aria-label="Personalizar TIV"><div class="tcL"><div class="row"><h1 style="margin:0">Vestuario de TIV</h1></div><div id="tcTabs" class="flex" style="flex-wrap:wrap;gap:6px;margin:6px 0"></div><div id="tcList"></div></div>
 <div class="tcR"><canvas id="tcCv"></canvas><div id="tcSay"></div><div id="tcTiv"></div><button class="btn" id="tcClose" style="position:absolute;right:10px;top:10px">Cerrar ✕</button></div></section>
-<section id="telar" aria-label="Yggdrasil en directo"><canvas id="telCv"></canvas>
-<div class="thud tl"><div style="font-size:26px;color:#ff8a1f">Yggdrasil · <span id="ygMode" style="color:#ff8a1f">En directo</span></div><div>Fin del tiempo · antiguo Telar Temporal</div><div>Custodio: Loki</div><div id="telNew" style="color:#9dff8a"></div></div>
-<div class="thud tr"><div>Hora local <span id="telClock"></span></div><div>Ramas sostenidas <span id="telCount"></span></div><div>Conexión <span id="telUp">00:00</span></div><div>Estado: <span style="color:#9dff8a">sostenido</span></div><div style="color:#ff4a2a">Incursiones: en aumento</div></div>
+<section id="telar" aria-label="Battleworld en directo"><canvas id="telCv"></canvas>
+<div class="thud tl"><div style="font-size:26px;color:#ff8a1f"><span id="ygTitle">Battleworld</span> · <span id="ygMode" style="color:#ff8a1f">En directo</span></div><div id="ygSub1">Restos fundidos de Tierra-616 y Tierra-828</div><div id="ygSub2">Soberano: Dios Emperador Doom</div><div id="telNew" style="color:#9dff8a"></div></div>
+<div class="thud tr"><div>Hora local <span id="telClock"></span></div><div><span id="ygR1">Universos restantes</span> <span id="telCount"></span></div><div>Conexión <span id="telUp">00:00</span></div><div>Estado: <span id="ygR2" style="color:#ff4a2a">dominado</span></div><div id="ygR3" style="color:#9dff8a">Incursiones: finalizadas</div></div>
 <div id="ygCap" class="ygcap"></div>
 <div id="ygSide"><button class="btn" id="ygLoc">🔍 Localizar</button><button class="btn" id="ygLab">Nombres: sí</button></div>
 <div id="ygFind"><div class="row" style="margin:0 0 4px"><span style="font-size:20px;color:#ffe03a">Localizador de sujetos</span><button class="btn" id="ygFX" style="font-size:16px;padding:0 8px">✕</button></div><input id="ygQ" placeholder="Nombre del personaje..." autocomplete="off"><div id="ygRes"></div></div>
 <div id="ygFound"><span id="ygFoundT"></span><button class="btn" id="ygFoundX" style="font-size:16px;padding:0 8px">✕</button></div>
-<div id="ygZoomHint" class="thud" style="left:50%;transform:translateX(-50%);bottom:52px;font-size:16px;transition:opacity .4s">Arrastre para girar · pellizque para ver los universos</div>
-<div id="ygBtns" class="ygbtns"><span class="sub" style="font-size:16px">Archivo histórico:</span><button class="btn" data-sc="ciudadela">La Ciudadela</button><button class="btn" data-sc="explosion">La explosión del Telar</button><button class="btn" data-sc="nacimiento">Nace Yggdrasil</button><button class="btn" data-sc="live" style="border-color:#9dff8a;color:#9dff8a">En directo</button></div>
+<div id="ygZoomHint" class="thud" style="left:50%;transform:translateX(-50%);bottom:52px;font-size:16px;transition:opacity .4s">Arrastre para girar · pellizque para acercarse</div>
+<div id="ygBtns" class="ygbtns"><span class="sub" style="font-size:16px">Archivo histórico:</span><button class="btn" data-sc="ciudadela">La Ciudadela</button><button class="btn" data-sc="explosion">La explosión del Telar</button><button class="btn" data-sc="nacimiento">Nace Yggdrasil</button><button class="btn" data-sc="muerte" style="border-color:#ff4a2a;color:#ff4a2a">Muerte de Yggdrasil</button><button class="btn" data-sc="tree">Yggdrasil (antes)</button><button class="btn" data-sc="live" style="border-color:#ffd23b;color:#ffd23b">Battleworld en directo</button></div>
 <button class="btn" id="telClose" style="position:absolute;right:12px;bottom:8px">Cerrar ✕</button></section>
 <div class="dlg" id="dlg"><div class="box"><div id="dlgT"></div><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" id="dlgN">Cancelar</button><button class="btn p" id="dlgY">Confirmar</button></div></div></div>
 <section id="warp" aria-live="assertive"><canvas id="wCv"></canvas><div class="wc"><div id="wTxt"></div><div id="wBig"></div><div id="wSub"></div></div></section>
@@ -13702,6 +13712,8 @@ DB.logros=[
 ['semanas','Visitante semanal','Visitar la tienda en 3 semanas distintas.',0],
 ['personalidades','Personalidad múltiple','Probar 3 personalidades de TIV.',1],
 ['glitch','Fallo en la matriz','Activar tu primer bug secreto del terminal.',1],
+['yggmuerte','Testigo del fin','Ver la muerte de Yggdrasil en el archivo histórico.',0],
+['reparado','Servicio técnico','Reparar el terminal tras la caída del multiverso.',0],
 ['todo','Completista','Desbloquear todos los demás logros.',0]
 ];
 DB.frases=[
@@ -13866,6 +13878,77 @@ const all=[...new Set(DB.travel)];const rest=all.filter(t=>!HEAD.includes(t)).so
 DB.travel=HEAD.filter(t=>all.includes(t)||DB.earths.find(e=>e.id===t)).concat(rest);}
 })();
 
+/* ===== data9: después de Vengadores: Doomsday (estreno en España 17/12/2026) ===== */
+(()=>{
+const C=id=>DB.chars.find(c=>c.id===id)||DB.variants.find(c=>c.id===id);
+const E=id=>DB.earths.find(e=>e.id===id);
+const ch=(id,n,r,k,a,d,uv,extra)=>{if(C(id))return;DB.chars.push(Object.assign({id,n,r,k,a,d,pw:[],af:[],var:[],rl:[],uv:uv||'t616'},extra||{}))};
+
+/* ---- la película ---- */
+const p=DB.films.find(f=>f.id==='p65');
+Object.assign(p,{up:false,u:'',
+dir:'Anthony y Joe Russo · guion de Stephen McFeely y Michael Waldron · 150 min',
+cast:['Robert Downey Jr.','Chris Evans','Chris Hemsworth','Anthony Mackie','Pedro Pascal','Vanessa Kirby','Florence Pugh','Letitia Wright','Paul Rudd','Sebastian Stan','Tom Hiddleston','Hayley Atwell','Patrick Stewart','Ian McKellen','James Marsden','Channing Tatum'],
+s:'El Doctor Doom gana. Steve Rogers y Peggy Carter se escondieron en Tierra-828 para que la AVT no reiniciara su línea temporal, y la energía multiversal que llevaron provocó el accidente en el que murieron la mujer y el hijo de Victor von Doom. Para vengarse, Doom arranca el Corazón del Mundo de Yggdrasil, mata a Loki y desata incursiones en cadena: solo sobreviven Tierra-616, Tierra-828 y Tierra-10005. Destruye la de los X-Men y, cuando las dos últimas chocan, sacrifica a James, el hijo de Steve y Peggy, para crear Battleworld, donde gobierna como Dios Emperador.',
+ev:['Doom mata a Loki y arranca el Corazón del Mundo de Yggdrasil','La AVT es destruida y Mobius muere','Las incursiones dejan solo Tierra-616, Tierra-828 y Tierra-10005','Ant-Man se sacrifica destruyendo un cañón de Doom','Tierra-10005 es destruida: mueren Bestia, Cíclope y Rondador Nocturno','Thor duda al ver el rostro de Tony Stark bajo la máscara de Doom y muere','Doom sacrifica a James Rogers y crea Battleworld','Steve Rogers acaba en los fosos de gladiadores de Battleworld'],
+pc:'Una cápsula de Stark Solutions (no Stark Industries) se estrella en Battleworld con una variante de Tony Stark dentro, interpretada también por Robert Downey Jr. Continúa en Vengadores: Secret Wars (17 de diciembre de 2027).',
+ch:[...new Set(p.ch.concat(['peggy','james_rogers','mobius','tony_stark_ss','xavier','magneto','ciclope','bestia','rondador','mistica','gambito','bucky','sue','johnny','ben','peter2']))],
+rel:[...new Set(p.rel.concat(['tbattle','i_yggmuerte','i_avtfin','i_batalla','t616','g_avt']))],
+faq:[['¿Quién mata a Loki?','El Doctor Doom, fuera de cámara. Le arranca el Corazón del Mundo, el núcleo de Yggdrasil. Thor y Steve encuentran su cuerpo cuando ya es tarde.','C'],
+['¿Qué es Battleworld?','El mundo que crea Doom al final fundiendo lo que queda del multiverso. Lo gobierna como Dios Emperador desde un salón del trono blanco y dorado.','C'],
+['¿Doom es Tony Stark?','Bajo la máscara tiene el rostro de Tony Stark; por eso Thor duda en el combate final. La película no lo explica del todo y lo deja para Secret Wars.','D'],
+['¿Por qué Doom odia a Steve Rogers?','Steve y Peggy se escondieron en su universo, Tierra-828. La energía multiversal que llevaron afectó a un experimento de Doom: le desfiguró y mató a su mujer y a su hijo.','C'],
+['¿Hay escena poscréditos?','Sí. Una cápsula de Stark Solutions se estrella en Battleworld con una variante de Tony Stark. Prepara Secret Wars.','C'],
+['¿Muere el Profesor X?','Es probable: queda gravemente herido por una bruja de Doom al intentar curar a Bob (Sentry). La película no lo confirma del todo.','D']]});
+
+/* ---- Battleworld ---- */
+DB.earths.push({id:'tbattle',tag:'Mundo de Doom',n:'Battleworld',r:'Lo único que queda del multiverso',des:'Nombre de los cómics Secret Wars (2015)',d:'Mundo creado por el Doctor Doom al fundir los restos de Tierra-616 y Tierra-828 con el poder del Corazón del Mundo y el alma de James Rogers. Doom lo gobierna como Dios Emperador desde un salón del trono blanco y dorado. Tiene fosos de gladiadores (allí está Steve Rogers) y una bóveda con héroes congelados. Continúa en Vengadores: Secret Wars.',rel:['p65','doom','i_batalla','steve','james_rogers'],aka:'Mundo de Batalla'});
+DB.travel.splice(1,0,'tbattle');
+
+/* ---- estado de cada universo ---- */
+const keep=['t1218','tbattle','t833'];
+DB.earths.forEach(e=>{if(keep.includes(e.id))return;
+if(e.id==='t616'||e.id==='t828'){e.x=true;e.d='ESTADO: fusionada en Battleworld tras Vengadores: Doomsday. '+e.d;e.r='Fusionada en Battleworld';return}
+if(e.id==='t10005'){e.x=true;e.d='ESTADO: destruida por el Doctor Doom en Vengadores: Doomsday. '+e.d;e.r='Destruida por Doom';return}
+if(e.id==='tciudadela'||e.id==='ttelar'){e.x=true;e.d='ESTADO: la AVT fue destruida por orden de Doom y Loki murió; Yggdrasil se ha secado. '+e.d;e.r='Destruido';return}
+if(e.id==='tvacio'||e.id==='tcuantico'||e.id==='twhatif'){e.d='ESTADO: desconocido tras la muerte de Yggdrasil. '+e.d;return}
+if(!e.x){e.x=true;e.d='ESTADO: destruida en las incursiones en cadena de Vengadores: Doomsday. '+e.d;e.r=(e.r?e.r+' · ':'')+'Destruida'}});
+{const t=E('t1218');if(t)t.d+=' Nota de la ACM: Tierra-1218 está fuera del multiverso del UCM, así que este terminal ha sobrevivido. Funciona en modo de emergencia.';}
+
+/* ---- incidentes ---- */
+DB.incidents.forEach(i=>{if(i.id==='i_colapso'){i.n='Colapso del multiverso';i.d+=' Terminó con la victoria de Doom y la creación de Battleworld.'}});
+DB.incidents.push(
+{id:'i_yggmuerte',lv:5,n:'Muerte de Yggdrasil',y:2027,d:'El Doctor Doom llega al fin del tiempo, mata a Loki y le arranca el Corazón del Mundo, el núcleo de Yggdrasil que mantenía vivas las líneas temporales. El árbol se seca y empiezan las incursiones en cadena.',rel:['p65','loki','doom','ttelar','tbattle']},
+{id:'i_avtfin',lv:5,n:'Destrucción de la AVT',y:2027,d:'Por orden de Doom, la Agencia de Variación Temporal es destruida y Mobius muere. Sus restos quedan junto al árbol muerto.',rel:['p65','mobius','g_avt','tciudadela']},
+{id:'i_batalla',lv:5,n:'Creación de Battleworld',y:2027,d:'Cuando Tierra-616 y Tierra-828 chocan, Doom sacrifica el alma de James Rogers para completar su hechizo y funde los restos en un único mundo: Battleworld. Él se proclama Dios Emperador.',rel:['p65','doom','james_rogers','tbattle','t616','t828']});
+
+/* ---- personajes nuevos y destinos ---- */
+ch('james_rogers','James Rogers','James Rogers','secundario','—','Hijo de Steve Rogers y Peggy Carter, nacido en la vida que formaron tras Endgame. Doom sacrifica su alma para crear Battleworld.',null,{rl:['steve','peggy','doom']});
+ch('tony_stark_ss','Tony Stark (Stark Solutions)','Variante de Tony Stark','heroe','Robert Downey Jr.','Variante de Tony Stark que llega a Battleworld en una cápsula de Stark Solutions en la escena poscréditos de Doomsday.','tbattle',{rl:['doom','tony']});
+ch('xavier','Professor X','Charles Xavier','heroe','Patrick Stewart','Líder de los X-Men de Tierra-10005. Queda gravemente herido al intentar curar a Bob; probablemente muere.','t10005',{aka:'Profesor X',rl:['magneto','ciclope']});
+ch('magneto','Magneto','Erik Lehnsherr','antiheroe','Ian McKellen','Señor del magnetismo de Tierra-10005. Su destino tras Doomsday es desconocido.','t10005',{rl:['xavier','mistica']});
+ch('ciclope','Cyclops','Scott Summers','heroe','James Marsden','X-Men de Tierra-10005. Se queda atrás frenando a los Centinelas mientras su Tierra se desmorona.','t10005',{aka:'Cíclope',rl:['xavier']});
+ch('bestia','Beast','Hank McCoy','heroe','Kelsey Grammer','X-Men de Tierra-10005. Inutiliza los cañones de Doom y Doom le rompe el cuello con magia.','t10005',{aka:'Bestia',rl:['xavier','doom']});
+ch('rondador','Nightcrawler','Kurt Wagner','heroe','Alan Cumming','X-Men de Tierra-10005 que se teletransporta. Muere apuñalado en la lucha contra los Centinelas.','t10005',{aka:'Rondador Nocturno',rl:['mistica']});
+ch('mistica','Mystique','Raven Darkhölme','antiheroe','Rebecca Romijn','Mutante cambiaformas de Tierra-10005. Se da por muerta entre los escombros.','t10005',{aka:'Mística',rl:['magneto','rondador']});
+ch('gambito','Gambit','Remy LeBeau','heroe','Channing Tatum','Mutante que carga objetos de energía explosiva. Su destino tras Doomsday es desconocido.','t10005',{aka:'Gambito',rl:['xavier']});
+const add=(id,txt)=>{const c=C(id);if(c)c.d=(c.d||'')+' '+txt};
+add('loki','Muere en Vengadores: Doomsday: Doom le arranca el Corazón del Mundo en Yggdrasil.');
+add('thor','Muere en Vengadores: Doomsday: duda al ver el rostro de Tony Stark bajo la máscara de Doom y este lo mata. Su cuerpo va al Valhalla.');
+add('mobius','Muere en Vengadores: Doomsday cuando Doom destruye la AVT.');
+add('scott','Muere en Vengadores: Doomsday destruyendo un cañón de Doom, tras despedirse de Cassie por teléfono.');
+add('doom','En Vengadores: Doomsday destruye el multiverso y crea Battleworld, donde reina como Dios Emperador. Bajo su máscara tiene el rostro de Tony Stark.');
+add('steve','En Vengadores: Doomsday pierde a su hijo James y acaba en los fosos de gladiadores de Battleworld.');
+add('peggy','En Vengadores: Doomsday, Doom sacrifica a su hijo James. Queda prisionera en Battleworld.');
+add('peter2','Muere en Vengadores: Doomsday cuando su Tierra es destruida.');
+DB.tivGreet.gen.push('Parte de emergencia: Yggdrasil ha muerto y el multiverso es ahora Battleworld. Este terminal sigue en pie de milagro.','Doom ha ganado esta ronda, agente. La ACM sigue trabajando desde Tierra-1218.');
+DB.tivLines.dept.multi='Multiverso y variantes. Aviso: tras Vengadores: Doomsday casi todos los universos han sido destruidos. Solo queda Battleworld. Usted sigue en Tierra-1218.';
+DB.gfaq.push(['¿Qué ha pasado con el multiverso?','En Vengadores: Doomsday, Doom mató a Loki, arrancó el Corazón del Mundo de Yggdrasil y provocó incursiones en cadena. Al final fundió lo que quedaba en Battleworld.','C'],
+['¿Qué pasa con la AVT?','Fue destruida por orden de Doom en Vengadores: Doomsday. Mobius murió.','C'],
+['¿Quién muere en Doomsday?','Loki, Thor, Mobius, Ant-Man, Bestia, Cíclope, Rondador Nocturno, James Rogers y Peter-Dos. Mística y el Profesor X se dan por muertos.','C'],
+['¿Cuándo sale Secret Wars?','Vengadores: Secret Wars está prevista para el 17 de diciembre de 2027.','O']);
+})();
+
 </script>
 <script>
 {
@@ -14017,7 +14100,7 @@ const RANKS=[[0,'Recluta'],[15,'Agente en prácticas'],[50,'Agente de campo'],[1
 const rank=()=>{const n=Object.keys(prog.seen).length;let r=RANKS[0];RANKS.forEach(x=>{if(n>=x[0])r=x});return r[1]};
 
 /* ---------- navegación ---------- */
-const SECTIONS=[['home','Menú de acceso'],['films','Archivo de producciones'],['chrono','Cronología oficial'],['multi','Multiverso y variantes'],['chars','Registro de sujetos'],['orgs','Organizaciones'],['inc','Incidencias temporales'],['places','Inventario multiversal'],['telar','Yggdrasil'],['viaje','Viaje multiversal'],['coleccion','Colecciones'],['logros','Logros'],['baston','Bastón de poda'],['badge','Placa de agente'],['misiones','Misiones'],['tienda','Tienda de la ACM'],['companeros','Compañeros de oficina'],['settings','Ajustes del terminal']];
+const SECTIONS=[['home','Menú de acceso'],['films','Archivo de producciones'],['chrono','Cronología oficial'],['multi','Multiverso y variantes'],['chars','Registro de sujetos'],['orgs','Organizaciones'],['inc','Incidencias temporales'],['places','Inventario multiversal'],['telar','Battleworld'],['viaje','Viaje multiversal'],['coleccion','Colecciones'],['logros','Logros'],['baston','Bastón de poda'],['badge','Placa de agente'],['misiones','Misiones'],['tienda','Tienda de la ACM'],['companeros','Compañeros de oficina'],['settings','Ajustes del terminal']];
 const ICK={home:'home',films:'films',chrono:'chrono',multi:'multi',chars:'chars',orgs:'orgs',inc:'inc',places:'places',telar:'telar',viaje:'viaje',coleccion:'coleccion',logros:'logros',baston:'baston',badge:'badge',misiones:'misiones',tienda:'tienda',companeros:'companeros',settings:'settings'};
 let cur='home';const ui={films:'fase',chrono:'estreno',chars:'all',places:'lugar',inc:0,q:''};
 $('#rail').innerHTML=SECTIONS.slice(1).map(([k,n])=>`<button data-s="${k}" aria-label="${n}">${pix(ICK[k],3)}</button>`).join('');
@@ -14379,7 +14462,7 @@ const yc=1.25+Math.min(.85,(yg.zoom-1)*.55);let x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy,
 const segs=Array.from({length:9},()=>[]);const tips=[];const labs=[];
 const walk=(n,p,t,grow)=>{const sw=Math.sin(t*.45+n.ph)*.03*(n.depth+1);const d=n.dir;const L=n.len*n.g*grow;const e=v3(p.x+(d.x+sw)*L,p.y+d.y*L,p.z+(d.z-sw)*L);segs[n.depth].push(p,e);if(n.lab&&n.g>=1)labs.push([n.lab,e]);if(!n.kids.length)tips.push(e,n.ph);else if(n.g>=1)n.kids.forEach(k=>walk(k,e,t,grow))};
 const parts=Array.from({length:40},()=>({u:R(0,1),s:R(.0015,.004),str:Math.floor(R(0,5)),f:0,p:null,v:null,life:0}));
-let mode='live',scT=0,scene=null;const born=Date.now();let lastSpawn=0,count=nodes*7+1000,growAll=1;
+let mode='live',scT=0,scene=null,view='battle',dleaf=[];const born=Date.now();let lastSpawn=0,count=nodes*7+1000,growAll=1;
 const drawTree=(t,grow,alpha)=>{c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';c.globalAlpha=alpha;
 roots.forEach((r,i)=>{const a=proj(v3(0,0,0)),e=proj(v3(r.d.x*r.l*grow,r.d.y*r.l*grow,r.d.z*r.l*grow));c.strokeStyle='rgba(57,200,110,.45)';c.lineWidth=2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(e[0],e[1]);c.stroke()});
 const pulse=.8+Math.sin(t*1.6)*.2;const m=proj(v3(0,FORK*.5,0));const gg=c.createRadialGradient(m[0],m[1],0,m[0],m[1],ry*.5*yg.zoom);gg.addColorStop(0,`rgba(120,255,140,${.32*pulse*grow})`);gg.addColorStop(1,'rgba(57,255,122,0)');c.fillStyle=gg;c.fillRect(ox-rx,oy-ry,rx*2,ry*2);
@@ -14398,13 +14481,40 @@ const col=isF?'#ffe03a':'#9dff8a';c.globalAlpha=isF?alpha:al*alpha;c.fillStyle='
 if(isF){const pr=(8+Math.sin(t*5)*4)*dpr;c.strokeStyle='#ffe03a';c.lineWidth=2.5*dpr;c.beginPath();c.arc(q[0],q[1],pr,0,7);c.stroke();c.beginPath();c.arc(q[0],q[1],pr*2,0,7);c.globalAlpha=.4*alpha;c.stroke()}
 yg.hits.push([x,y-14*dpr,tw,20*dpr,id])});c.globalAlpha=alpha}
 c.restore()};
+/* Battleworld: un mundo hecho de retales */
+const BWR=[['Doomstadt · trono del Dios Emperador','#f0dc8a',v3(0,1,0)],['Restos de Tierra-616','#ff8a1f',v3(.8,.2,.55)],['Restos de Tierra-828','#3ad8c0',v3(-.75,.15,.6)],['Fosos de gladiadores','#ff4a2a',v3(.2,-.3,-.95)],['Bóveda de Doom','#9ad8ff',v3(-.6,.45,-.65)],['Tierras salvajes','#7a8a4a',v3(.55,-.75,.2)],['Mar sin nombre','#2a5a8a',v3(-.4,-.8,-.2)],['Ruinas sin cartografiar','#8a7a6a',v3(.9,-.1,-.4)]].map(([n,col,v])=>({n,col,v:nrm(v)}));
+const BWP=(()=>{const N=520,out=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;const v=v3(Math.cos(a)*r,y,Math.sin(a)*r);let best=0,bd=-9;BWR.forEach((g,j)=>{const d=g.v.x*v.x+g.v.y*v.y+g.v.z*v.z+R(-.08,.08);if(d>bd){bd=d;best=j}});out.push({v,g:best,s:v3(R(-3,3),R(-3,3),R(-3,3))})}return out})();
+const bproj=(v)=>{const a=yg.yaw+yg.gy.a,b=yg.pitch+yg.gy.b;const cy=Math.cos(a),sy=Math.sin(a),cp=Math.cos(b),sp=Math.sin(b);const x=v.x*cy-v.z*sy,z=v.x*sy+v.z*cy;const y2=v.y*cp-z*sp,z2=v.y*sp+z*cp;const Rr=ry*.58*yg.zoom;return [ox+x*Rr,oy-y2*Rr+ry*.06,z2]};
+const drawBattle=(t,form)=>{c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();
+const ag=c.createRadialGradient(ox,oy,ry*.3*yg.zoom,ox,oy,ry*.85*yg.zoom);ag.addColorStop(0,'rgba(60,255,120,.10)');ag.addColorStop(1,'rgba(60,255,120,0)');c.fillStyle=ag;c.fillRect(ox-rx,oy-ry,rx*2,ry*2);
+const sz=Math.max(3,ry*.055*yg.zoom);const pts=BWP.map(q=>{const v=form<1?v3(q.s.x+(q.v.x-q.s.x)*form,q.s.y+(q.v.y-q.s.y)*form,q.s.z+(q.v.z-q.s.z)*form):q.v;return [bproj(v),q]}).sort((a,b2)=>a[0][2]-b2[0][2]);
+pts.forEach(([q,pt])=>{const front=q[2]>0;const col=BWR[pt.g].col;c.globalAlpha=(front?.95:.18)*Math.min(1,form*1.5);c.fillStyle=col;const s=sz*(front?.7+q[2]*.5:.6);c.fillRect(q[0]-s/2,q[1]-s/2,s,s);if(front&&q[2]>.6){c.fillStyle='rgba(255,255,255,.18)';c.fillRect(q[0]-s/2,q[1]-s/2,s*.4,s*.4)}});c.globalAlpha=1;
+const tp=bproj(v3(0,1.06,0));if(tp[2]>-.2&&form>.9){const k=dpr*1.6*yg.zoom;const gx=tp[0],gy=tp[1];const gl=c.createRadialGradient(gx,gy,0,gx,gy,40*k);gl.addColorStop(0,'rgba(240,220,138,.5)');gl.addColorStop(1,'rgba(240,220,138,0)');c.fillStyle=gl;c.fillRect(gx-40*k,gy-40*k,80*k,80*k);
+c.fillStyle='#d8dce0';c.fillRect(gx-6*k,gy-26*k,12*k,26*k);c.fillRect(gx-10*k,gy-10*k,20*k,10*k);c.fillRect(gx-8*k,gy-30*k,4*k,4*k);c.fillRect(gx+4*k,gy-30*k,4*k,4*k);c.fillStyle='#2a8a3a';c.fillRect(gx-2*k,gy-24*k,4*k,14*k);c.fillStyle='#f0dc8a';c.fillRect(gx-1*k,gy-38*k,2*k,8*k)}
+yg.hits=[];const labOn=prefs.yglab!==false&&yg.zoom>1.3&&form>=1;if(labOn){c.font=`${16*dpr}px VT323`;const placed=[];BWR.forEach(g=>{const q=bproj(v3(g.v.x*1.02,g.v.y*1.02,g.v.z*1.02));if(q[2]<.15)return;const txt=g.n;const tw=c.measureText(txt).width+12*dpr;const x=Math.min(ox+rx-tw-4*dpr,q[0]+6*dpr),y=q[1]-8*dpr;if(placed.some(([a,b2,w,h2])=>x<a+w+4*dpr&&x+tw+4*dpr>a&&y-14*dpr<b2+h2+3*dpr&&y+6*dpr>b2-3*dpr))return;placed.push([x,y-14*dpr,tw,20*dpr]);
+c.fillStyle='rgba(3,9,10,.88)';c.fillRect(x,y-14*dpr,tw,20*dpr);c.strokeStyle=g.col;c.lineWidth=1.5*dpr;c.strokeRect(x,y-14*dpr,tw,20*dpr);c.fillStyle=g.col;c.fillText(txt,x+6*dpr,y+1*dpr);yg.hits.push([x,y-14*dpr,tw,20*dpr,'tbattle'])})}
+c.restore()};
+const setHud=()=>{const B=view==='battle';const T=(id,v)=>{const el=$(id);if(el)el.textContent=v};T('#ygTitle',B?'Battleworld':'Yggdrasil');T('#ygMode',B?'En directo':'Archivo · antes de Doomsday');T('#ygSub1',B?'Restos fundidos de Tierra-616 y Tierra-828':'Fin del tiempo · antiguo Telar Temporal');T('#ygSub2',B?'Soberano: Dios Emperador Doom':'Custodio: Loki (fallecido)');T('#ygR1',B?'Universos restantes':'Ramas sostenidas');T('#ygR2',B?'dominado':'sostenido (archivo)');T('#ygR3',B?'Incursiones: finalizadas':'Incursiones: en aumento');$('#ygR2').style.color=B?'#ff4a2a':'#9dff8a';$('#ygR3').style.color=B?'#9dff8a':'#ff4a2a'};
 /* escenas del archivo histórico */
 const SC={
 ciudadela:{dur:16,txt:['Archivo histórico · La Ciudadela del Fin del Tiempo','El Telar Temporal teje una única Línea Temporal Sagrada.','Cada rama que se desvía es podada por la AVT antes de crecer.']},
 explosion:{dur:13,txt:['Archivo histórico · Sobrecarga del Telar','Tras la muerte de El que permanece, las ramas crecen sin control.','El Telar no soporta la carga: ALERTA.']},
-nacimiento:{dur:14,txt:['Archivo histórico · Nace Yggdrasil','Loki toma las líneas temporales con sus propias manos.','Las ramas se entrelazan y forman el árbol del multiverso.']}};
+nacimiento:{dur:14,txt:['Archivo histórico · Nace Yggdrasil','Loki toma las líneas temporales con sus propias manos.','Las ramas se entrelazan y forman el árbol del multiverso.']},
+muerte:{dur:18,txt:['Archivo histórico · Muerte de Yggdrasil','El Doctor Doom llega al fin del tiempo.','Arranca el Corazón del Mundo. Loki muere.','El árbol se seca. Los universos chocan entre sí.','Con lo que queda, Doom forja Battleworld.']}};
 let fern=[];
-const sceneDraw=(t,st)=>{const S=SC[scene];const p=st/S.dur;c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';
+const sceneDraw=(t,st)=>{const S=SC[scene];const p=st/S.dur;
+if(scene==='muerte'){const gp=Math.min(1,p/.55);c.save();c.filter=`grayscale(${gp}) brightness(${1-gp*.45}) sepia(${gp*.4})`;if(p<.72)drawTree(t,1,Math.max(0,1-Math.max(0,p-.55)/.17));c.restore();
+c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();
+if(p>.12&&p<.72&&tips.length){for(let i=0;i<3;i++){const k=Math.floor(Math.random()*tips.length/2)*2;const q=proj(tips[k]);dleaf.push({x:q[0],y:q[1],vy:R(.5,1.5)*dpr,c:Math.random()<.5?'#8a7a5a':'#5a4a3a'})}}
+dleaf.forEach(l=>{l.y+=l.vy;l.vy+=.05*dpr;c.fillStyle=l.c;c.fillRect(l.x,l.y,3*dpr,3*dpr)});dleaf=dleaf.filter(l=>l.y<oy+ry);
+const core=proj(v3(0,FORK*.5,0));
+if(p>.18&&p<.32){for(let i=0;i<10;i++){const a=i/10*6.283+t;const r0=(1-(p-.18)/.14)*ry*.9;c.strokeStyle='rgba(90,255,120,.75)';c.lineWidth=2*dpr;c.beginPath();c.moveTo(core[0]+Math.cos(a)*r0,core[1]+Math.sin(a)*r0*.6);c.lineTo(core[0]+Math.cos(a+.3)*r0*.7,core[1]+Math.sin(a+.3)*r0*.42);c.stroke()}}
+if(p>.28&&p<.5){const q=(p-.28)/.22;const hx=core[0]+q*rx*.9,hy=core[1]-Math.sin(q*3.14)*ry*.5;const g=c.createRadialGradient(hx,hy,0,hx,hy,30*dpr);g.addColorStop(0,'rgba(255,80,60,1)');g.addColorStop(1,'rgba(255,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(hx,hy,30*dpr,0,7);c.fill();c.fillStyle='#ffd0c0';c.fillRect(hx-4*dpr,hy-4*dpr,8*dpr,8*dpr)}
+if(p>.5&&p<.56){c.fillStyle=`rgba(255,240,220,${1-(p-.5)/.06})`;c.fillRect(ox-rx,oy-ry,rx*2,ry*2)}
+if(p>.56&&p<.75){const q=(p-.56)/.19;for(let i=0;i<14;i++){const a=i/14*6.283;c.strokeStyle=`rgba(255,74,42,${.8*(1-q)})`;c.lineWidth=2*dpr;c.beginPath();c.moveTo(ox,oy);let x=ox,y=oy;for(let k=0;k<5;k++){x+=Math.cos(a+R(-.3,.3))*rx*.12*q*2;y+=Math.sin(a+R(-.3,.3))*ry*.12*q*2;c.lineTo(x,y)}c.stroke()}}
+c.restore();if(p>.7)drawBattle(t,Math.min(1,(p-.7)/.27));
+const li=Math.min(S.txt.length-1,Math.floor(p*S.txt.length));$('#ygCap').textContent=S.txt[li];$('#ygCap').style.display='block';
+if(p>=1){scene=null;mode='live';view='battle';dleaf=[];paintBg(true);$('#ygCap').style.display='none';setHud();SFX.coin()}return}c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';
 if(scene==='ciudadela'||scene==='explosion'){const exp=scene==='explosion';const y0=oy;
 c.strokeStyle='rgba(255,74,42,.6)';c.lineWidth=2*dpr;c.setLineDash([]);[y0-ry*.42,y0+ry*.42].forEach(y=>{c.beginPath();c.moveTo(ox-rx,y+(exp?Math.sin(t*30)*p*6*dpr:0));c.lineTo(ox+rx,y);c.stroke()});
 c.strokeStyle='#ffc27a';c.lineWidth=3*dpr;c.beginPath();c.moveTo(ox-rx,y0);c.lineTo(ox+rx,y0);c.stroke();
@@ -14418,7 +14528,7 @@ const core=c.createRadialGradient(ox,oy+ry*.35,0,ox,oy+ry*.35,90*dpr*(.3+gather)
 c.restore();if(scene==='nacimiento'&&p>.45)drawTree(t,Math.min(1,(p-.45)/.5),Math.min(1,(p-.45)*4));
 const li=Math.min(S.txt.length-1,Math.floor(p*S.txt.length));$('#ygCap').textContent=S.txt[li];$('#ygCap').style.display='block';
 if(p>=1){scene=null;mode='live';fern=[];paintBg(true);$('#ygCap').style.display='none';$('#ygMode').textContent='En directo';SFX.coin()}};
-const startScene=k=>{scene=k;mode='scene';scT=performance.now();fern=[];paintBg(k==='nacimiento');$('#ygMode').textContent='Archivo histórico';SFX.open();if(k==='explosion')setTimeout(()=>SFX.alert(),SC.explosion.dur*800)};
+const startScene=k=>{scene=k;mode='scene';scT=performance.now();fern=[];dleaf=[];paintBg(k==='nacimiento'||k==='muerte');$('#ygMode').textContent='Archivo histórico';SFX.open();if(k==='explosion')setTimeout(()=>SFX.alert(),SC.explosion.dur*800);if(k==='muerte'){setTimeout(()=>SFX.alert(),SC.muerte.dur*500);ach('yggmuerte')}};
 /* interacción */
 const toLocal=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=null;
@@ -14435,12 +14545,12 @@ const fres=()=>{const q=norm($('#ygQ').value.trim());if(q.length<2){$('#ygRes').
 const hits=FINDP.filter(x=>norm(x.n+' '+[].concat(x.aka||[]).join(' ')).includes(q)).slice(0,8);
 $('#ygRes').innerHTML=hits.length?hits.map(x=>{const u=x.uv||'t616';const E=ALL[u];return `<button class="yfr" data-yf="${x.id}">${esc(x.n)} <span class="sub">· ${esc(E?E.n:u)}</span></button>`}).join(''):'<div class="sub">TIV: No consta en el archivo. Pruebe con otro nombre.</div>'};
 $('#ygQ').oninput=fres;
-$('#ygLoc').onclick=()=>{$('#ygFind').classList.toggle('on');SFX.nav();if($('#ygFind').classList.contains('on')){fres()}};
+$('#ygLoc').onclick=()=>{if(view==='battle'&&mode!=='scene'){view='tree';paintBg(true);setHud();tivSay('Para localizar personajes abro el archivo de Yggdrasil: casi todos sus universos ya no existen.')}$('#ygFind').classList.toggle('on');SFX.nav();if($('#ygFind').classList.contains('on')){fres()}};
 $('#ygFind').onclick=e=>{const b2=e.target.closest('[data-yf]');if(b2){const x=FINDP.find(y=>y.id===b2.dataset.yf);const u=x.uv||'t616';if(!labs.some(l=>l[0]===u)){$('#ygRes').innerHTML='<div class="sub">TIV: Esa rama no está a la vista ahora mismo.</div>';return}
 yg.find={uv:u,n:x.n,anim:true};yg.auto=false;if(typeof kClose==='function')kClose();$('#ygFind').classList.remove('on');$('#ygFound').style.display='flex';$('#ygFoundT').textContent='Localizado: '+x.n+' · '+(ALL[u]?ALL[u].n:u);SFX.coin();return}
 if(e.target.id==='ygFX'){$('#ygFind').classList.remove('on');if(typeof kClose==='function')kClose()}};
 $('#ygFoundX').onclick=()=>{yg.find=null;$('#ygFound').style.display='none';yg.last=performance.now();SFX.nav()};
-$('#ygBtns').onclick=e=>{const b2=e.target.closest('[data-sc]');if(!b2)return;if(b2.dataset.sc==='live'){scene=null;mode='live';paintBg(true);$('#ygCap').style.display='none';$('#ygMode').textContent='En directo'}else startScene(b2.dataset.sc)};
+$('#ygBtns').onclick=e=>{const b2=e.target.closest('[data-sc]');if(!b2)return;const k=b2.dataset.sc;if(k==='live'||k==='tree'){scene=null;mode='live';view=k==='live'?'battle':'tree';paintBg(true);$('#ygCap').style.display='none';setHud();SFX.nav()}else startScene(k)};
 
 /* visitantes ocasionales entre las ramas */
 let egg=null,nextEgg=performance.now()+(location.hash.startsWith('#egg')?1500:R(25000,50000));
@@ -14488,13 +14598,13 @@ const eggPre=()=>{};
 const draw=ts=>{const t=ts/1000;c.drawImage(bg,0,0);
 if(yg.find&&yg.find.anim){const L2=labs.find(l=>l[0]===yg.find.uv);if(L2){const e=L2[1];const ty=Math.PI/2-Math.atan2(e.z,e.x);const d=((ty-yg.yaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;yg.yaw+=d*.07;const tz=yg.find.uv==='tvacio'||yg.find.uv==='tcuantico'?1.6:2.3;yg.zoom+=(tz-yg.zoom)*.06;yg.pitch+=(.08-yg.pitch)*.06;if(Math.abs(d)<.01&&Math.abs(yg.zoom-tz)<.02)yg.find.anim=false}}
 else if(!yg.find&&(yg.auto||performance.now()-yg.last>3500)){yg.auto=true;yg.yaw+=.0016}
-if(mode==='scene'&&scene)sceneDraw(t,(ts-scT)/1000);else{eggPre(ts);drawTree(t,1,1);eggDraw(ts)}
+if(mode==='scene'&&scene)sceneDraw(t,(ts-scT)/1000);else if(view==='battle')drawBattle(t,1);else{eggPre(ts);drawTree(t,1,1);eggDraw(ts)}
 leaves.forEach(n=>{if(n.g<1)n.g=Math.min(1,n.g+.006)});
-if(mode==='live'&&ts-lastSpawn>6000&&nodes<1400){lastSpawn=ts;const host=leaves[Math.floor(Math.random()*leaves.length)];const p=perp(host.dir);const nn={depth:Math.min(host.depth+1,8),len:host.len*R(.6,.8),dir:rot(host.dir,R(.3,.6),rot(p,R(0,6.28),host.dir)),ph:R(0,6.3),kids:[],g:0};host.kids.push(nn);leaves.splice(leaves.indexOf(host),1);leaves.push(nn);nodes++;count++;$('#telNew').textContent='> Nueva rama detectada · sostenida';setTimeout(()=>$('#telNew')&&($('#telNew').textContent=''),2600);if(prefs.snd&&AC)tone(1320,.06,'sine',.04)}
-$('#telClock').textContent=new Date().toLocaleTimeString('es-ES');$('#telCount').textContent=count.toLocaleString('es-ES');const up=Math.floor((Date.now()-born)/1000);$('#telUp').textContent=String(Math.floor(up/60)).padStart(2,'0')+':'+String(up%60).padStart(2,'0');
+if(mode==='live'&&view==='tree'&&ts-lastSpawn>6000&&nodes<1400){lastSpawn=ts;const host=leaves[Math.floor(Math.random()*leaves.length)];const p=perp(host.dir);const nn={depth:Math.min(host.depth+1,8),len:host.len*R(.6,.8),dir:rot(host.dir,R(.3,.6),rot(p,R(0,6.28),host.dir)),ph:R(0,6.3),kids:[],g:0};host.kids.push(nn);leaves.splice(leaves.indexOf(host),1);leaves.push(nn);nodes++;count++;$('#telNew').textContent='> Nueva rama detectada · sostenida';setTimeout(()=>$('#telNew')&&($('#telNew').textContent=''),2600);if(prefs.snd&&AC)tone(1320,.06,'sine',.04)}
+$('#telClock').textContent=new Date().toLocaleTimeString('es-ES');$('#telCount').textContent=view==='battle'?'1':count.toLocaleString('es-ES');const up=Math.floor((Date.now()-born)/1000);$('#telUp').textContent=String(Math.floor(up/60)).padStart(2,'0')+':'+String(up%60).padStart(2,'0');
 $('#ygZoomHint').style.opacity=(yg.zoom>1.6||mode!=='live')?0:1;
 telRAF=requestAnimationFrame(draw)};telRAF=requestAnimationFrame(draw);
-if(!store.get('intro_ygg3d',false)){store.set('intro_ygg3d',true);setTimeout(()=>bubble('TIV: Arrastre para girar Yggdrasil y pellizque para acercarse. Si se acerca lo suficiente, verá a qué universo pertenece cada rama.'),900)}};
+setHud();if(!store.get('intro_battle',false)){store.set('intro_battle',true);setTimeout(()=>bubble('TIV: Yggdrasil ha muerto, agente. Esto es Battleworld, lo que Doom construyó con los restos. El árbol sigue en el archivo histórico.'),900)}};
 const closeTelar=()=>{$('#telar').classList.remove('on');$('#ygFind').classList.remove('on');$('#ygFound').style.display='none';cancelAnimationFrame(telRAF);if(yg&&yg.gyro)removeEventListener('deviceorientation',yg.gyro);if(hum){try{hum.g.gain.linearRampToValueAtTime(0,AC.currentTime+.3);hum.o.stop(AC.currentTime+.35);hum.o2.stop(AC.currentTime+.35)}catch(e){}hum=null}SFX.nav()};
 
 $('#telClose').onclick=closeTelar;
@@ -15095,6 +15205,62 @@ store.set('glitchWk',wk);store.set('freeBuy',1);glitchFX(()=>{ach('glitch');tivS
 const glitchFX=done=>{const ov=document.createElement('div');ov.id='glitchOv';ov.innerHTML=`<div class="gl-t" data-t="ERROR TEMPORAL">ERROR TEMPORAL</div><div class="gl-s">0x1218 · CAJA REGISTRADORA DESINCRONIZADA · PRECIO = 0 ◈</div>`;document.body.appendChild(ov);document.body.classList.add('glitching');
 if(prefs.snd&&audio()){for(let i=0;i<8;i++)setTimeout(()=>{noise(.08,.08);tone(200+Math.random()*1400,.06,'square',.03)},i*140);setTimeout(()=>tone(880,.4,'sawtooth',.04,0,110),1300)}
 setTimeout(()=>{document.body.classList.remove('glitching');ov.classList.add('out');setTimeout(()=>{ov.remove();done&&done()},400)},prefs.comfort?1400:2600)};
+
+/* ================= Caída del sistema tras Doomsday y modo mantenimiento ================= */
+const MT=()=>store.get('maint',{done:{},fixed:false});
+const mtSave=m=>store.set('maint',m);
+const REP=[['nucleo','Reiniciar el núcleo','Mantenga pulsado el botón hasta que el núcleo arranque. Si suelta antes, vuelve a empezar.'],['cables','Reconectar los cables','Una cada cable de la izquierda con el del mismo color a la derecha.'],['frec','Recalibrar la frecuencia','Toque cuando la aguja pase por la zona verde. Tres aciertos.'],['archivo','Restaurar el archivo','Repita la secuencia de luces que muestra el terminal.']];
+THEMES.splice(THEMES.length-1,0,['t_doom','Verde Latveria',null,'El TemPad tras la caída del multiverso. Se consigue reparando el terminal.']);
+THEME_F.t_doom='hue-rotate(70deg) saturate(1.15) brightness(1.02)';
+[['h_obra','Casco de obra','cabeza','reparado','Por devolver el terminal a la vida.'],['m_llave','Llave inglesa','mano','reparado','Herramienta oficial del servicio técnico del fin del tiempo.']].forEach(g=>{if(!GEAR.find(x=>x[0]===g[0]))GEAR.push(g)});
+Object.assign(PORT,{h_obra:'avt',m_llave:'avt'});Object.assign(window.SAY_X||{},{h_obra:'Casco de obra puesto. Zona en reparación.',m_llave:'¡Ajustando tornillos multiversales!'});
+
+/* ---------- estado degradado ---------- */
+const mtApply=()=>{const m=MT();document.body.classList.toggle('maint',!m.fixed);let tag=$('#mtTag');if(!m.fixed){if(!tag){tag=document.createElement('span');tag.id='mtTag';tag.textContent='EN MANTENIMIENTO';tag.title='Repare el terminal en Misiones';const ck=$('#clock');ck&&ck.parentNode.insertBefore(tag,ck)}}else if(tag)tag.remove()};
+mtApply();
+const microGlitch=()=>{if(MT().fixed)return;if(!prefs.comfort&&document.visibilityState==='visible'&&!document.getElementById('gameOv')){document.body.classList.add('glitching');setTimeout(()=>document.body.classList.remove('glitching'),160+Math.random()*160);if(prefs.snd&&audio()&&Math.random()<.5)noise(.06,.03)}setTimeout(microGlitch,14000+Math.random()*26000)};
+setTimeout(microGlitch,9000);
+
+/* ---------- pantallazo de error al arrancar ---------- */
+const crashFX=()=>{if(MT().fixed)return;const ov=document.createElement('div');ov.id='crashOv';ov.innerHTML=`<div class="crw"><div class="crt" id="crT"></div><div class="crb2" id="crB" style="display:none"><div class="hz">⚠ SISTEMA EN MANTENIMIENTO ⚠</div><div style="font-size:19px;margin:8px 0">La caída del multiverso ha dañado el TemPad. Algunas funciones pueden fallar hasta que lo repare.</div><div class="row" style="justify-content:center;gap:10px"><button class="btn" id="crLater">Más tarde</button><button class="btn p" id="crGo">Ir al centro de reparación</button></div></div></div>`;document.body.appendChild(ov);
+const L=['ERROR CRÍTICO 0xD00M','> Buscando Yggdrasil... NO RESPONDE','> Conexión con la AVT... PERDIDA','> Universos detectados: 1 (Battleworld)','> Integridad del sistema: 23 %','> Arrancando en modo de emergencia...'];let i=0;
+const nx=()=>{if(!document.getElementById('crashOv'))return;if(i<L.length){const d=document.createElement('div');d.textContent=L[i];if(i===0)d.className='crbig';$('#crT').appendChild(d);if(prefs.snd&&audio()){i===0?tone(120,.5,'sawtooth',.06):tone(300+i*60,.05,'square',.03)}i++;setTimeout(nx,i===1?900:520)}else{document.body.classList.add('glitching');setTimeout(()=>{document.body.classList.remove('glitching');$('#crB').style.display='block';SFX.alert()},500)}};nx();
+ov.onclick=e=>{if(e.target.id==='crLater'){ov.remove()}if(e.target.id==='crGo'){ov.remove();go('misiones')}}};
+{const w=setInterval(()=>{const B=$('#boot');if(B&&B.style.display==='none'&&!document.getElementById('invGate')){clearInterval(w);setTimeout(crashFX,700)}},800)}
+
+/* ---------- centro de reparación (en Misiones) ---------- */
+const repBox2=()=>{const m=MT();if(m.fixed)return `<div class="box" style="border-color:#9dff8a"><div class="row" style="align-items:center"><div style="flex:1"><div class="ct" style="color:#9dff8a">✓ Terminal reparado</div><div class="sub">El TemPad funciona con normalidad en la era de Battleworld.</div></div></div></div>`;
+const n=REP.filter(r=>m.done[r[0]]).length;
+return `<div class="box repc"><div class="row" style="align-items:center"><div style="flex:1"><div class="ct" style="color:#ffd23b">🛠 Centro de reparación</div><div class="sub">La caída del multiverso ha dañado el terminal. Complete las 4 reparaciones (${n}/4). Cada una da 30 ◈.</div></div></div>
+<div class="grid" style="margin-top:6px">${REP.map(([k,nm,d])=>`<div class="box ${m.done[k]?'thm on':''}"><div class="ct">${m.done[k]?'✓ ':''}${esc(nm)}</div><div class="sub">${esc(d)}</div><div class="row" style="justify-content:flex-end;margin-top:6px">${m.done[k]?'<span class="sub">Reparado</span>':`<button class="btn p" data-rep="${k}">Reparar</button>`}</div></div>`).join('')}</div></div>`};
+{const orig=VIEW.misiones;VIEW.misiones=()=>{const h=orig();return h.replace('<h2>Misión del momento</h2>','<h2>Mantenimiento del terminal</h2>'+repBox2()+'<h2>Misión del momento</h2>')}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b)repairGame(b.dataset.rep)});
+const repDone=k=>{const m=MT();if(m.done[k])return;m.done[k]=Date.now();mtSave(m);addCR(30,'Reparación completada');
+if(REP.every(r=>m.done[r[0]])){m.fixed=Date.now();mtSave(m);setTimeout(restoredFX,900)}else if(cur==='misiones')go('misiones')};
+const restoredFX=()=>{const ov=document.createElement('div');ov.id='crashOv';ov.className='ok';ov.innerHTML=`<div class="crw"><div class="crbig" style="color:#9dff8a">SISTEMA RESTAURADO</div><div style="font-size:20px;margin:6px 0">TemPad · versión post-Doomsday</div><div class="sub">Nuevo estilo desbloqueado: Verde Latveria · Premio para TIV: casco de obra y llave inglesa</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn p" id="rsOk">Continuar</button></div></div>`;document.body.appendChild(ov);
+if(prefs.snd&&audio())[523,659,784,1047].forEach((f,i)=>tone(f,.25,'sine',.05,i*.15));own('t_doom');store.set('theme','t_doom');applyTheme();mtApply();ach('reparado');
+ov.onclick=e=>{if(e.target.id==='rsOk'){ov.remove();go('misiones');tivSay('Terminal reparado, agente. Battleworld sigue ahí fuera, pero la ACM vuelve a estar operativa.')}}};
+
+/* ---------- las cuatro reparaciones ---------- */
+const repairGame=k=>{const R0=REP.find(r=>r[0]===k);const ov=document.createElement('div');ov.id='repOv';ov.innerHTML=`<div class="crcard repw"><div class="crh"><b>🛠 ${esc(R0[1])}</b><button class="btn" id="rpX" style="font-size:16px;padding:0 8px">✕</button></div><div class="sub">${esc(R0[2])}</div><div id="rpA" class="rpa"></div><div class="crm" id="rpM">&nbsp;</div></div>`;document.body.appendChild(ov);SFX.open();
+const A=$('#rpA'),M=t=>{$('#rpM').textContent=t};let alive=true;const finish=()=>{alive=false;M('✓ Reparación completada');SFX.coin();setTimeout(()=>{ov.remove();repDone(k)},900)};
+ov.querySelector('#rpX').onclick=()=>{alive=false;ov.remove()};
+if(k==='nucleo'){A.innerHTML=`<div class="meter" style="height:22px"><i id="rpBar" style="width:0%"></i></div><button class="btn p rphold" id="rpHold">Mantener pulsado</button>`;let st=0,raf=0;const bar=$('#rpBar');
+const loop=ts=>{if(!alive)return;if(st){const p=Math.min(1,(ts-st)/3000);bar.style.width=(p*100)+'%';if(p>=1){finish();return}if(Math.random()<.2)tone(200+p*600,.03,'square',.02)}raf=requestAnimationFrame(loop)};raf=requestAnimationFrame(loop);
+const hb=$('#rpHold');hb.onpointerdown=e=>{e.preventDefault();st=performance.now();M('Arrancando núcleo...')};const up=()=>{if(st&&alive){st=0;bar.style.width='0%';M('Ha soltado antes de tiempo. Vuelva a intentarlo.');SFX.alert()}};hb.onpointerup=up;hb.onpointerleave=up;hb.onpointercancel=up}
+if(k==='cables'){const cols=['#ff3b3b','#3bff6a','#ffd23b','#3b9bff'];const L2=[...cols].sort(()=>Math.random()-.5),Rr=[...cols].sort(()=>Math.random()-.5);let sel=null,ok={};
+A.innerHTML=`<div class="wires"><div>${L2.map(c=>`<button class="wire" data-wl="${c}" style="--wc:${c}"></button>`).join('')}</div><svg id="wSvg"></svg><div>${Rr.map(c=>`<button class="wire" data-wr="${c}" style="--wc:${c}"></button>`).join('')}</div></div>`;
+const redraw=()=>{const sv=$('#wSvg'),r=sv.getBoundingClientRect();sv.innerHTML=Object.keys(ok).map(c=>{const a=A.querySelector(`[data-wl="${c}"]`).getBoundingClientRect(),b=A.querySelector(`[data-wr="${c}"]`).getBoundingClientRect();return `<line x1="0" y1="${a.top+a.height/2-r.top}" x2="${r.width}" y2="${b.top+b.height/2-r.top}" stroke="${c}" stroke-width="6"/>`}).join('')};
+A.onclick=e=>{const l=e.target.closest('[data-wl]'),r=e.target.closest('[data-wr]');if(l&&!ok[l.dataset.wl]){A.querySelectorAll('[data-wl]').forEach(x=>x.classList.remove('on'));l.classList.add('on');sel=l.dataset.wl;SFX.key2()}
+if(r&&sel){if(r.dataset.wr===sel){ok[sel]=1;tone(880,.05,'square',.03);sel=null;A.querySelectorAll('[data-wl]').forEach(x=>x.classList.remove('on'));redraw();if(Object.keys(ok).length===4)finish()}else{SFX.alert();M('Cable equivocado. Chispas por todas partes.');sel=null;A.querySelectorAll('[data-wl]').forEach(x=>x.classList.remove('on'))}}}}
+if(k==='frec'){A.innerHTML=`<div class="fq"><div class="fqz" id="fqZ"></div><div class="fqn" id="fqN"></div></div><button class="btn p" id="fqB" style="margin-top:8px">¡Ahora!</button><div class="sub" id="fqC">Aciertos: 0/3</div>`;let p=0,dir=1,hits=0,zc=.5,zw=.2;const Z=$('#fqZ'),N=$('#fqN');const place=()=>{Z.style.left=((zc-zw/2)*100)+'%';Z.style.width=(zw*100)+'%'};place();
+const loop=()=>{if(!alive)return;p+=dir*(.009+hits*.003);if(p>1){p=1;dir=-1}if(p<0){p=0;dir=1}N.style.left=(p*100)+'%';requestAnimationFrame(loop)};loop();
+const hit=()=>{if(Math.abs(p-zc)<zw/2){hits++;tone(1100,.06,'sine',.04);$('#fqC').textContent='Aciertos: '+hits+'/3';zc=.15+Math.random()*.7;zw=Math.max(.1,zw*.85);place();if(hits>=3)finish()}else{SFX.alert();M('Fuera de frecuencia. Pruebe otra vez.')}};$('#fqB').onclick=hit}
+if(k==='archivo'){const C4=['#ff3b3b','#3bff6a','#ffd23b','#3b9bff'],F4=[330,440,550,660];A.innerHTML=`<div class="simon">${C4.map((c,i)=>`<button class="sbtn" data-si="${i}" style="--sc:${c}"></button>`).join('')}</div>`;let seq=[],pos=0,busy=true;
+const flash=i=>{const b=A.querySelector(`[data-si="${i}"]`);b.classList.add('lit');tone(F4[i],.25,'square',.04);setTimeout(()=>b.classList.remove('lit'),300)};
+const play=()=>{busy=true;M('Observe la secuencia...');seq.forEach((v,j)=>setTimeout(()=>flash(v),600+j*520));setTimeout(()=>{busy=false;pos=0;M('Su turno')},600+seq.length*520)};
+const start=()=>{seq=Array.from({length:4},()=>Math.floor(Math.random()*4));play()};start();
+A.onclick=e=>{const b=e.target.closest('[data-si]');if(!b||busy)return;const i=+b.dataset.si;flash(i);if(i===seq[pos]){pos++;if(pos===seq.length){busy=true;finish()}}else{busy=true;SFX.alert();M('Secuencia incorrecta. Se repite.');setTimeout(play,900)}}}};
 
 /* ---------- inicio ---------- */
 const applyComfort=()=>{document.body.classList.toggle('comfort',!!prefs.comfort);$('#scan').style.display=(!prefs.comfort&&prefs.scan)?'':'none'};
