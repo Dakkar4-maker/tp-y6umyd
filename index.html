@@ -13924,7 +13924,7 @@ DB.incidents.push(
 
 /* ---- personajes nuevos y destinos ---- */
 ch('james_rogers','James Rogers','James Rogers','secundario','—','Hijo de Steve Rogers y Peggy Carter, nacido en la vida que formaron tras Endgame. Doom sacrifica su alma para crear Battleworld.',null,{rl:['steve','peggy','doom']});
-ch('tony_stark_ss','Tony Stark (Stark Solutions)','Variante de Tony Stark','heroe','Robert Downey Jr.','Variante de Tony Stark que llega a Battleworld en una cápsula de Stark Solutions en la escena poscréditos de Doomsday.','tbattle',{rl:['doom','tony']});
+ch('tony_stark_ss','Tony Stark (Stark Solutions)','Variante de Tony Stark','heroe','Robert Downey Jr.','Variante de Tony Stark que llega a Battleworld en una cápsula de Stark Solutions al final de Doomsday. La cápsula cae en un campo vacío de Battleworld, lejos del trono de Doom.','tbattle',{rl:['doom','tony']});
 ch('xavier','Professor X','Charles Xavier','heroe','Patrick Stewart','Líder de los X-Men de Tierra-10005. Queda gravemente herido al intentar curar a Bob; probablemente muere.','t10005',{aka:'Profesor X',rl:['magneto','ciclope']});
 ch('magneto','Magneto','Erik Lehnsherr','antiheroe','Ian McKellen','Señor del magnetismo de Tierra-10005. Su destino tras Doomsday es desconocido.','t10005',{rl:['xavier','mistica']});
 ch('ciclope','Cyclops','Scott Summers','heroe','James Marsden','X-Men de Tierra-10005. Se queda atrás frenando a los Centinelas mientras su Tierra se desmorona.','t10005',{aka:'Cíclope',rl:['xavier']});
@@ -13940,6 +13940,10 @@ add('scott','Muere en Vengadores: Doomsday destruyendo un cañón de Doom, tras 
 add('doom','En Vengadores: Doomsday destruye el multiverso y crea Battleworld, donde reina como Dios Emperador. Bajo su máscara tiene el rostro de Tony Stark.');
 add('steve','En Vengadores: Doomsday pierde a su hijo James y acaba en los fosos de gladiadores de Battleworld.');
 add('peggy','En Vengadores: Doomsday, Doom sacrifica a su hijo James. Queda prisionera en Battleworld.');
+add('reed','Al final de Vengadores: Doomsday aparece en el salón del trono de Doomstadt, junto al Dios Emperador Doom, alabando sus logros. Su memoria ha sido sustituida.');
+add('sue','Al final de Vengadores: Doomsday está junto al trono de Doom en Doomstadt, convertida en Malicia.');
+add('johnny','Al final de Vengadores: Doomsday está junto al trono de Doom en Doomstadt, con un aspecto casi monstruoso.');
+add('ben','Al final de Vengadores: Doomsday está junto al trono de Doom en Doomstadt, con un aspecto casi monstruoso.');
 add('peter2','Muere en Vengadores: Doomsday cuando su Tierra es destruida.');
 DB.tivGreet.gen.push('Parte de emergencia: Yggdrasil ha muerto y el multiverso es ahora Battleworld. Este terminal sigue en pie de milagro.','Doom ha ganado esta ronda, agente. La ACM sigue trabajando desde Tierra-1218.');
 DB.tivLines.dept.multi='Multiverso y variantes. Aviso: tras Vengadores: Doomsday casi todos los universos han sido destruidos. Solo queda Battleworld. Usted sigue en Tierra-1218.';
@@ -14077,6 +14081,8 @@ p_bufanda:`<rect x="38" y="70" width="34" height="8" fill="#c8202a"/><rect x="38
 p_medalla:`<rect x="50" y="76" width="4" height="10" fill="#3a6aff"/><rect x="56" y="76" width="4" height="10" fill="#c8202a"/><rect x="47" y="86" width="16" height="14" fill="#ffd23b"/><rect x="51" y="90" width="8" height="6" fill="#d4a020"/>`,
 m_mando:`<rect x="84" y="66" width="26" height="14" fill="#3a3a3a"/><rect x="87" y="71" width="8" height="2" fill="#ddd"/><rect x="90" y="68" width="2" height="8" fill="#ddd"/><rect x="100" y="69" width="4" height="4" fill="#ff3a3a"/><rect x="105" y="72" width="4" height="4" fill="#3aff6a"/>`,
 p_babero:`<rect x="42" y="74" width="26" height="20" fill="#f4f4f4"/><rect x="44" y="96" width="22" height="4" fill="#f4f4f4"/><rect x="48" y="80" width="6" height="4" fill="#d4a050"/><rect x="57" y="86" width="6" height="4" fill="#d4a050"/>`,
+h_obra:`<rect x="32" y="-6" width="46" height="10" fill="#ffd23b"/><rect x="36" y="-14" width="38" height="8" fill="#ffd23b"/><rect x="44" y="-18" width="22" height="4" fill="#ffd23b"/><rect x="52" y="-18" width="6" height="22" fill="#e0b020"/><rect x="26" y="2" width="58" height="5" fill="#e0b020"/><rect x="40" y="-12" width="6" height="3" fill="#fff6c0"/>`,
+m_llave:`<rect x="94" y="56" width="6" height="36" fill="#b8c0c8"/><rect x="88" y="44" width="18" height="8" fill="#b8c0c8"/><rect x="88" y="52" width="6" height="6" fill="#b8c0c8"/><rect x="100" y="52" width="6" height="6" fill="#b8c0c8"/><rect x="94" y="52" width="6" height="4" fill="none"/><rect x="92" y="88" width="10" height="8" fill="#8a929a"/><rect x="96" y="60" width="2" height="26" fill="#e8eef4"/>`,
 h_chef:`<rect x="34" y="-14" width="42" height="14" fill="#f4f4f4"/><rect x="30" y="-22" width="16" height="10" fill="#f4f4f4"/><rect x="48" y="-26" width="16" height="12" fill="#f4f4f4"/><rect x="64" y="-22" width="16" height="10" fill="#f4f4f4"/><rect x="32" y="-2" width="46" height="6" fill="#dcdcdc"/>`,
 m_churro:`<rect x="92" y="48" width="8" height="44" fill="#d4a050"/><rect x="92" y="52" width="8" height="2" fill="#8a5a1a"/><rect x="92" y="62" width="8" height="2" fill="#8a5a1a"/><rect x="92" y="72" width="8" height="2" fill="#8a5a1a"/><rect x="92" y="82" width="8" height="2" fill="#8a5a1a"/><rect x="94" y="46" width="4" height="2" fill="#fff"/>`,
 p_corbata:`<rect x="51" y="76" width="8" height="6" fill="#c8202a"/><rect x="49" y="82" width="12" height="14" fill="#c8202a"/><rect x="51" y="96" width="8" height="6" fill="#c8202a"/><rect x="53" y="102" width="4" height="4" fill="#c8202a"/><rect x="53" y="84" width="4" height="2" fill="#ffd23b"/>`,
@@ -14432,7 +14438,7 @@ draw()};
 let telRAF=null,hum=null,yg=null;
 const openTelar=()=>{const T=$('#telar');T.classList.add('on');SFX.open();
 if(prefs.snd&&audio()){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=55;o2.type='sine';o2.frequency.value=82.5;g.gain.value=0;g.gain.linearRampToValueAtTime(.1,AC.currentTime+1.5);o.connect(g);o2.connect(g);g.connect(MG);o.start();o2.start();hum={o,o2,g}}
-const cv=$('#telCv'),c=cv.getContext('2d');const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;const W=cv.width,H=cv.height;
+const cv=$('#telCv');let c=cv.getContext('2d');const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;const W=cv.width,H=cv.height;
 const R=(a,b)=>a+Math.random()*(b-a);
 const ox=W/2,oy=H*.53,rx=W*.47,ry=H*.43;
 /* fondo y marco */
@@ -14453,6 +14459,7 @@ const crowns=Array.from({length:6},(_,i)=>{const a=i/6*6.283+R(-.2,.2);return mk
 const LBL=['t838','t828','t10005','tzombi','tpeter2','tpeter3','tcarter','tkahhori','tstarlord','tultron','tmonica','tthorfiesta'];
 const YSPEC=['tciudadela','ttelar','tvacio','tcuantico'];{const pool=crowns.map(cn=>{const o=[];cn.kids.forEach(k=>k.kids.forEach(g=>o.push(g)));return o});const reg=DB.earths.map(e=>e.id).filter(id=>!YSPEC.includes(id));let ci=0;reg.forEach(id=>{for(let tries=0;tries<pool.length;tries++){const p=pool[ci%pool.length];ci++;if(p.length){p.shift().lab=id;break}}})}
 const roots=Array.from({length:7},(_,i)=>{const a=i/7*6.283;return {d:nrm(v3(Math.cos(a),-.55,Math.sin(a))),l:R(.35,.55)}});
+const DG=[122,108,88];const gm=(r,g,b,a)=>{const d=yg.dead||0;if(!d)return a==null?`rgb(${r},${g},${b})`:`rgba(${r},${g},${b},${a})`;const k=1-d*.55;const R2=Math.round((r+(DG[0]-r)*d)*k),G2=Math.round((g+(DG[1]-g)*d)*k),B2=Math.round((b+(DG[2]-b)*d)*k);return a==null?`rgb(${R2},${G2},${B2})`:`rgba(${R2},${G2},${B2},${a})`};const hx2=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const COL=['#7dff6a','#5dff8a','#3ef0b0','#2fd6d0','#3aa8ff','#5a7dff','#8a6dff','#b07aff','#c08cff'];
 /* cámara */
 yg={yaw:.4,pitch:.12,zoom:1,auto:true,last:0,ptr:new Map(),pinch:0,gy:{a:0,b:0},hits:[]};
@@ -14464,13 +14471,13 @@ const walk=(n,p,t,grow)=>{const sw=Math.sin(t*.45+n.ph)*.03*(n.depth+1);const d=
 const parts=Array.from({length:40},()=>({u:R(0,1),s:R(.0015,.004),str:Math.floor(R(0,5)),f:0,p:null,v:null,life:0}));
 let mode='live',scT=0,scene=null,view='battle',dleaf=[];const born=Date.now();let lastSpawn=0,count=nodes*7+1000,growAll=1;
 const drawTree=(t,grow,alpha)=>{c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';c.globalAlpha=alpha;
-roots.forEach((r,i)=>{const a=proj(v3(0,0,0)),e=proj(v3(r.d.x*r.l*grow,r.d.y*r.l*grow,r.d.z*r.l*grow));c.strokeStyle='rgba(57,200,110,.45)';c.lineWidth=2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(e[0],e[1]);c.stroke()});
-const pulse=.8+Math.sin(t*1.6)*.2;const m=proj(v3(0,FORK*.5,0));const gg=c.createRadialGradient(m[0],m[1],0,m[0],m[1],ry*.5*yg.zoom);gg.addColorStop(0,`rgba(120,255,140,${.32*pulse*grow})`);gg.addColorStop(1,'rgba(57,255,122,0)');c.fillStyle=gg;c.fillRect(ox-rx,oy-ry,rx*2,ry*2);
-for(let s5=0;s5<5;s5++){c.beginPath();for(let k=0;k<=24;k++){const u=k/24*Math.min(1,grow*1.4);const th=u*6.283*1.1+s5*1.256+t*.5;const r0=.075*(1.25-u*.55)*(u<.08?1+(.08-u)*10:1);const q=proj(v3(Math.cos(th)*r0,u*FORK,Math.sin(th)*r0));k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle='rgba(57,255,122,.22)';c.lineWidth=7*dpr*yg.zoom;c.stroke();c.strokeStyle=s5%2?'#9dff8a':'#5dff7a';c.lineWidth=2.2*dpr*yg.zoom;c.stroke()}
+roots.forEach((r,i)=>{const a=proj(v3(0,0,0)),e=proj(v3(r.d.x*r.l*grow,r.d.y*r.l*grow,r.d.z*r.l*grow));c.strokeStyle=gm(57,200,110,.45);c.lineWidth=2*dpr;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(e[0],e[1]);c.stroke()});
+const pulse=.8+Math.sin(t*1.6)*.2;const m=proj(v3(0,FORK*.5,0));const gg=c.createRadialGradient(m[0],m[1],0,m[0],m[1],ry*.5*yg.zoom);gg.addColorStop(0,gm(120,255,140,.32*pulse*grow*(1-(yg.dead||0)*.8)));gg.addColorStop(1,'rgba(57,255,122,0)');c.fillStyle=gg;c.fillRect(ox-rx,oy-ry,rx*2,ry*2);
+for(let s5=0;s5<5;s5++){c.beginPath();for(let k=0;k<=24;k++){const u=k/24*Math.min(1,grow*1.4);const th=u*6.283*1.1+s5*1.256+t*.5;const r0=.075*(1.25-u*.55)*(u<.08?1+(.08-u)*10:1);const q=proj(v3(Math.cos(th)*r0,u*FORK,Math.sin(th)*r0));k?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle=gm(57,255,122,.22);c.lineWidth=7*dpr*yg.zoom;c.stroke();c.strokeStyle=s5%2?gm(157,255,138):gm(93,255,122);c.lineWidth=2.2*dpr*yg.zoom;c.stroke()}
 segs.forEach(a=>a.length=0);tips.length=0;labs.length=0;if(grow>.55){const cg=Math.min(1,(grow-.55)/.45);crowns.forEach(n=>walk(n,v3(0,FORK,0),t,cg));[['tciudadela',v3(0,FORK*.6,0)],['ttelar',v3(0,FORK*.25,0)],['tvacio',v3(roots[0].d.x*roots[0].l,roots[0].d.y*roots[0].l,roots[0].d.z*roots[0].l)],['tcuantico',v3(roots[3].d.x*roots[3].l,roots[3].d.y*roots[3].l,roots[3].d.z*roots[3].l)]].forEach(x=>{if(ALL[x[0]])labs.push(x)})}
-for(let d=1;d<9;d++){const a=segs[d];if(!a.length)continue;const w=Math.max(.7,5.2*Math.pow(.7,d))*dpr*Math.sqrt(yg.zoom);c.beginPath();for(let i=0;i<a.length;i+=2){const p1=proj(a[i]),p2=proj(a[i+1]);c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1])}c.strokeStyle=COL[d]+'33';c.lineWidth=w*3.4;c.stroke();c.strokeStyle=COL[d];c.lineWidth=w;c.stroke()}
-for(let i=0;i<tips.length;i+=12){const q=proj(tips[i]);const tw=.5+Math.sin(t*1.8+tips[i+1]*3)*.5;const red=((i/12|0)%23===(Math.floor(t/2)%23));c.fillStyle=red?`rgba(255,74,42,${.5+tw*.5})`:i%36===0?`rgba(255,150,225,${.2+tw*.5})`:`rgba(170,150,255,${.15+tw*.45})`;c.beginPath();c.arc(q[0],q[1],(.8+tw*1.6)*dpr,0,7);c.fill()}
-parts.forEach(p=>{if(p.f===0){p.u+=p.s;const th=p.u*6.283*1.1+p.str*1.256+t*.5;const r0=.06;const q=proj(v3(Math.cos(th)*r0,p.u*FORK,Math.sin(th)*r0));c.fillStyle='#e6ffd8';c.fillRect(q[0]-1.5*dpr,q[1]-1.5*dpr,3*dpr,3*dpr);if(p.u>=1){p.f=1;p.p=v3(0,FORK,0);const a=R(0,6.28);p.v=v3(Math.cos(a)*.01,R(.008,.016),Math.sin(a)*.01);p.life=1}}else{p.p=v3(p.p.x+p.v.x,p.p.y+p.v.y,p.p.z+p.v.z);p.life-=.008;if(p.life<=0){p.f=0;p.u=0}const q=proj(p.p);c.fillStyle=`rgba(200,220,255,${p.life})`;c.fillRect(q[0]-1.5*dpr,q[1]-1.5*dpr,3*dpr,3*dpr)}});
+for(let d=1;d<9;d++){const a=segs[d];if(!a.length)continue;const w=Math.max(.7,5.2*Math.pow(.7,d))*dpr*Math.sqrt(yg.zoom);c.beginPath();for(let i=0;i<a.length;i+=2){const p1=proj(a[i]),p2=proj(a[i+1]);c.moveTo(p1[0],p1[1]);c.lineTo(p2[0],p2[1])}const cc=hx2(COL[d]);c.strokeStyle=gm(cc[0],cc[1],cc[2],.2);c.lineWidth=w*3.4;c.stroke();c.strokeStyle=gm(cc[0],cc[1],cc[2]);c.lineWidth=w;c.stroke()}
+for(let i=0;i<tips.length;i+=12){const q=proj(tips[i]);const tw=.5+Math.sin(t*1.8+tips[i+1]*3)*.5;const red=((i/12|0)%23===(Math.floor(t/2)%23));c.fillStyle=red?gm(255,74,42,.5+tw*.5):i%36===0?gm(255,150,225,.2+tw*.5):gm(170,150,255,.15+tw*.45);c.beginPath();c.arc(q[0],q[1],(.8+tw*1.6)*dpr,0,7);c.fill()}
+parts.forEach(p=>{if(p.f===0){p.u+=p.s;const th=p.u*6.283*1.1+p.str*1.256+t*.5;const r0=.06;const q=proj(v3(Math.cos(th)*r0,p.u*FORK,Math.sin(th)*r0));c.fillStyle=gm(230,255,216);c.fillRect(q[0]-1.5*dpr,q[1]-1.5*dpr,3*dpr,3*dpr);if(p.u>=1){p.f=1;p.p=v3(0,FORK,0);const a=R(0,6.28);p.v=v3(Math.cos(a)*.01,R(.008,.016),Math.sin(a)*.01);p.life=1}}else{p.p=v3(p.p.x+p.v.x,p.p.y+p.v.y,p.p.z+p.v.z);p.life-=.008;if(p.life<=0){p.f=0;p.u=0}const q=proj(p.p);c.fillStyle=gm(200,220,255,p.life);c.fillRect(q[0]-1.5*dpr,q[1]-1.5*dpr,3*dpr,3*dpr)}});
 /* etiquetas de universos al hacer zoom */
 yg.hits=[];const labOn=prefs.yglab!==false&&yg.zoom>1.35;if(mode==='live'&&(labOn||yg.find)){const al=Math.min(1,(yg.zoom-1.35)/.3);c.font=`${16*dpr}px VT323`;const placed=[];const fr=Math.max(0,(yg.zoom-1.2)/2)*rx*1.1,fx=ox,fy=oy-ry*.1;
 labs.map(([id,e])=>[id,proj(e)]).sort((a,b2)=>(yg.find&&a[0]===yg.find.uv?-1:yg.find&&b2[0]===yg.find.uv?1:b2[1][2]-a[1][2])).forEach(([id,q])=>{const E=ALL[id];if(!E)return;const isF=yg.find&&yg.find.uv===id;
@@ -14485,7 +14492,7 @@ c.restore()};
 const BWR=[['Doomstadt · trono del Dios Emperador','#f0dc8a',v3(0,1,0)],['Restos de Tierra-616','#ff8a1f',v3(.8,.2,.55)],['Restos de Tierra-828','#3ad8c0',v3(-.75,.15,.6)],['Fosos de gladiadores','#ff4a2a',v3(.2,-.3,-.95)],['Bóveda de Doom','#9ad8ff',v3(-.6,.45,-.65)],['Tierras salvajes','#7a8a4a',v3(.55,-.75,.2)],['Mar sin nombre','#2a5a8a',v3(-.4,-.8,-.2)],['Ruinas sin cartografiar','#8a7a6a',v3(.9,-.1,-.4)]].map(([n,col,v])=>({n,col,v:nrm(v)}));
 const BWP=(()=>{const N=520,out=[];for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;const v=v3(Math.cos(a)*r,y,Math.sin(a)*r);let best=0,bd=-9;BWR.forEach((g,j)=>{const d=g.v.x*v.x+g.v.y*v.y+g.v.z*v.z+R(-.08,.08);if(d>bd){bd=d;best=j}});out.push({v,g:best,s:v3(R(-3,3),R(-3,3),R(-3,3))})}return out})();
 const bproj=(v)=>{const a=yg.yaw+yg.gy.a,b=yg.pitch+yg.gy.b;const cy=Math.cos(a),sy=Math.sin(a),cp=Math.cos(b),sp=Math.sin(b);const x=v.x*cy-v.z*sy,z=v.x*sy+v.z*cy;const y2=v.y*cp-z*sp,z2=v.y*sp+z*cp;const Rr=ry*.58*yg.zoom;return [ox+x*Rr,oy-y2*Rr+ry*.06,z2]};
-const BWLOC={doom:0,tony_stark_ss:0,reed:2,sue:2,johnny:2,ben:2,franklin:2,steve:3};
+const BWLOC={doom:0,reed:0,sue:0,johnny:0,ben:0,tony_stark_ss:7,steve:3};
 const drawBattle=(t,form)=>{if(yg.tYaw!=null){let d=yg.tYaw-yg.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yg.yaw+=d*.08;yg.pitch+=(yg.tPitch-yg.pitch)*.08;if(Math.abs(d)<.002&&Math.abs(yg.tPitch-yg.pitch)<.002)yg.tYaw=yg.tPitch=null}c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();
 const ag=c.createRadialGradient(ox,oy,ry*.3*yg.zoom,ox,oy,ry*.85*yg.zoom);ag.addColorStop(0,'rgba(60,255,120,.10)');ag.addColorStop(1,'rgba(60,255,120,0)');c.fillStyle=ag;c.fillRect(ox-rx,oy-ry,rx*2,ry*2);
 const sz=Math.max(3,ry*.055*yg.zoom);const pts=BWP.map(q=>{const v=form<1?v3(q.s.x+(q.v.x-q.s.x)*form,q.s.y+(q.v.y-q.s.y)*form,q.s.z+(q.v.z-q.s.z)*form):q.v;return [bproj(v),q]}).sort((a,b2)=>a[0][2]-b2[0][2]);
@@ -14506,10 +14513,11 @@ nacimiento:{dur:14,txt:['Archivo histórico · Nace Yggdrasil','Loki toma las l�
 muerte:{dur:18,txt:['Archivo histórico · Muerte de Yggdrasil','El Doctor Doom llega al fin del tiempo.','Arranca el Corazón del Mundo. Loki muere.','El árbol se seca. Los universos chocan entre sí.','Con lo que queda, Doom forja Battleworld.']}};
 let fern=[];
 const sceneDraw=(t,st)=>{const S=SC[scene];const p=st/S.dur;
-if(scene==='muerte'){const gp=Math.min(1,p/.55);c.save();c.filter=`grayscale(${gp}) brightness(${1-gp*.45}) sepia(${gp*.4})`;if(p<.72)drawTree(t,1,Math.max(0,1-Math.max(0,p-.55)/.17));c.restore();
+if(scene==='muerte'){const gp=Math.min(1,p/.55);if(!yg.snap){const mk=dd=>{const o=document.createElement('canvas');o.width=W;o.height=H;const real=c;c=o.getContext('2d');yg.dead=dd;drawTree(t,1,1);yg.dead=0;c=real;return o};yg.snap=[mk(0),mk(1)]}
+if(p<.72){const fd=Math.max(0,1-Math.max(0,p-.55)/.17);const sh=p>.28&&p<.56?R(-1.5,1.5)*dpr:0;c.save();c.globalAlpha=(1-gp)*fd;c.drawImage(yg.snap[0],sh,0);c.globalAlpha=gp*fd;c.drawImage(yg.snap[1],sh,0);c.restore()}
 c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();
 if(p>.12&&p<.72&&tips.length){for(let i=0;i<3;i++){const k=Math.floor(Math.random()*tips.length/2)*2;const q=proj(tips[k]);dleaf.push({x:q[0],y:q[1],vy:R(.5,1.5)*dpr,c:Math.random()<.5?'#8a7a5a':'#5a4a3a'})}}
-dleaf.forEach(l=>{l.y+=l.vy;l.vy+=.05*dpr;c.fillStyle=l.c;c.fillRect(l.x,l.y,3*dpr,3*dpr)});dleaf=dleaf.filter(l=>l.y<oy+ry);
+if(dleaf.length>260)dleaf.splice(0,dleaf.length-260);dleaf.forEach(l=>{l.y+=l.vy;l.vy+=.05*dpr;c.fillStyle=l.c;c.fillRect(l.x,l.y,3*dpr,3*dpr)});dleaf=dleaf.filter(l=>l.y<oy+ry);
 const core=proj(v3(0,FORK*.5,0));
 if(p>.18&&p<.32){for(let i=0;i<10;i++){const a=i/10*6.283+t;const r0=(1-(p-.18)/.14)*ry*.9;c.strokeStyle='rgba(90,255,120,.75)';c.lineWidth=2*dpr;c.beginPath();c.moveTo(core[0]+Math.cos(a)*r0,core[1]+Math.sin(a)*r0*.6);c.lineTo(core[0]+Math.cos(a+.3)*r0*.7,core[1]+Math.sin(a+.3)*r0*.42);c.stroke()}}
 if(p>.28&&p<.5){const q=(p-.28)/.22;const hx=core[0]+q*rx*.9,hy=core[1]-Math.sin(q*3.14)*ry*.5;const g=c.createRadialGradient(hx,hy,0,hx,hy,30*dpr);g.addColorStop(0,'rgba(255,80,60,1)');g.addColorStop(1,'rgba(255,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(hx,hy,30*dpr,0,7);c.fill();c.fillStyle='#ffd0c0';c.fillRect(hx-4*dpr,hy-4*dpr,8*dpr,8*dpr)}
@@ -14517,7 +14525,7 @@ if(p>.5&&p<.56){c.fillStyle=`rgba(255,240,220,${1-(p-.5)/.06})`;c.fillRect(ox-rx
 if(p>.56&&p<.75){const q=(p-.56)/.19;for(let i=0;i<14;i++){const a=i/14*6.283;c.strokeStyle=`rgba(255,74,42,${.8*(1-q)})`;c.lineWidth=2*dpr;c.beginPath();c.moveTo(ox,oy);let x=ox,y=oy;for(let k=0;k<5;k++){x+=Math.cos(a+R(-.3,.3))*rx*.12*q*2;y+=Math.sin(a+R(-.3,.3))*ry*.12*q*2;c.lineTo(x,y)}c.stroke()}}
 c.restore();if(p>.7)drawBattle(t,Math.min(1,(p-.7)/.27));
 const li=Math.min(S.txt.length-1,Math.floor(p*S.txt.length));$('#ygCap').textContent=S.txt[li];$('#ygCap').style.display='block';
-if(p>=1){scene=null;mode='live';view='battle';dleaf=[];paintBg(true);$('#ygCap').style.display='none';setHud();SFX.coin()}return}c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';
+if(p>=1){scene=null;yg.snap=null;mode='live';view='battle';dleaf=[];paintBg(true);$('#ygCap').style.display='none';setHud();SFX.coin()}return}c.save();c.beginPath();c.ellipse(ox,oy,rx,ry,0,0,7);c.clip();c.lineCap='round';
 if(scene==='ciudadela'||scene==='explosion'){const exp=scene==='explosion';const y0=oy;
 c.strokeStyle='rgba(255,74,42,.6)';c.lineWidth=2*dpr;c.setLineDash([]);[y0-ry*.42,y0+ry*.42].forEach(y=>{c.beginPath();c.moveTo(ox-rx,y+(exp?Math.sin(t*30)*p*6*dpr:0));c.lineTo(ox+rx,y);c.stroke()});
 c.strokeStyle='#ffc27a';c.lineWidth=3*dpr;c.beginPath();c.moveTo(ox-rx,y0);c.lineTo(ox+rx,y0);c.stroke();
@@ -14531,7 +14539,7 @@ const core=c.createRadialGradient(ox,oy+ry*.35,0,ox,oy+ry*.35,90*dpr*(.3+gather)
 c.restore();if(scene==='nacimiento'&&p>.45)drawTree(t,Math.min(1,(p-.45)/.5),Math.min(1,(p-.45)*4));
 const li=Math.min(S.txt.length-1,Math.floor(p*S.txt.length));$('#ygCap').textContent=S.txt[li];$('#ygCap').style.display='block';
 if(p>=1){scene=null;mode='live';fern=[];paintBg(true);$('#ygCap').style.display='none';setHud();SFX.coin()}};
-const startScene=k=>{scene=k;mode='scene';scT=performance.now();fern=[];dleaf=[];paintBg(k==='nacimiento'||k==='muerte');$('#ygMode').textContent='Archivo histórico';SFX.open();if(k==='explosion')setTimeout(()=>SFX.alert(),SC.explosion.dur*800);if(k==='muerte'){setTimeout(()=>SFX.alert(),SC.muerte.dur*500);ach('yggmuerte')}};
+const startScene=k=>{scene=k;yg.snap=null;mode='scene';scT=performance.now();fern=[];dleaf=[];paintBg(k==='nacimiento'||k==='muerte');$('#ygMode').textContent='Archivo histórico';SFX.open();if(k==='explosion')setTimeout(()=>SFX.alert(),SC.explosion.dur*800);if(k==='muerte'){setTimeout(()=>SFX.alert(),SC.muerte.dur*500);ach('yggmuerte')}};
 /* interacción */
 const toLocal=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 let down=null;
