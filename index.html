@@ -316,6 +316,10 @@ body.maint #main{filter:contrast(1.05)}body.maint #app::after{content:'';positio
 .card{position:relative}.rbadge{position:absolute;top:4px;right:6px;font-size:14px;color:#ffd23b;background:#140a03;border:1px solid #ffd23b;padding:0 4px;font-family:'VT323',monospace}.lnk{background:none;border:0;color:var(--hi);font:inherit;padding:0;text-decoration:underline;cursor:pointer;text-align:left}
 .sectabs{margin-bottom:6px}.sectabs .chip{font-size:17px}.incbtn{display:flex;align-items:center;gap:12px;width:100%;margin:8px 0;border-color:var(--red);color:var(--red);cursor:pointer}
 .gad3{grid-template-columns:repeat(3,1fr)}.gadc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.gadc .sub{flex:1}.gadi{margin:4px 0}
+#jumpOv{position:fixed;inset:0;z-index:98;background:rgba(5,2,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:jin .25s ease-out}#jumpOv.out{animation:jout .5s ease-in forwards}
+.jdoor{position:relative;width:120px;height:170px;border:4px solid #ff8a1f;box-shadow:0 0 30px #ff8a1f,inset 0 0 40px #ff8a1f;animation:jdoor 1.1s ease-in-out;display:flex;align-items:center;justify-content:center;overflow:hidden}.jglow{position:absolute;inset:0;background:radial-gradient(circle,#ffd27a 0,#ff8a1f 40%,transparent 75%);animation:jpulse .5s infinite alternate}.jtiv{position:relative;animation:jspin 1.1s linear}
+.jtxt{font-family:'VT323',monospace;color:#ffd23b;font-size:28px;text-align:center;letter-spacing:3px}.jtxt span{font-size:20px;color:#ffe3b8;letter-spacing:1px}
+@keyframes jdoor{0%{transform:scaleX(.05)}30%{transform:scaleX(1)}100%{transform:scaleX(1)}}@keyframes jpulse{to{opacity:.55}}@keyframes jspin{to{transform:rotate(720deg) scale(.2)}}@keyframes jin{from{opacity:0}}@keyframes jout{to{opacity:0;transform:scale(1.4)}}
 </style>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#140a03"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head>
 <body>
@@ -15329,7 +15333,7 @@ setTimeout(()=>albumCheck(),4000);window.__acmCards=()=>CARDS;
 const dayN=d=>Math.round(new Date(d+'T12:00:00')/864e5);
 const hashS=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
 const rngS=seed=>{let h=hashS(seed)||1;return ()=>{h=(Math.imul(h,1103515245)+12345)>>>0;return h/4294967296}};
-const busy=()=>!!window.__newsWait||!!document.querySelector('#gameOv,#crashOv,#bossAl,#repOv,#opsOv,#invGate')||$('#boot').style.display!=='none';
+const busy=()=>!!window.__newsWait||!!document.querySelector('#gameOv,#crashOv,#bossAl,#repOv,#opsOv,#invGate,#jumpOv')||$('#boot').style.display!=='none';
 const opsOv=(html,cls)=>{const o=document.createElement('div');o.id='opsOv';o.innerHTML=`<div class="opsbox ${cls||''}">${html}</div>`;document.body.appendChild(o);return o};
 
 /* ---------- logros y cosméticos nuevos ---------- */
@@ -15447,9 +15451,10 @@ document.addEventListener('click',e=>{if(e.target.closest('#exGo')){examOpen();r
 
 /* ---------- agitar el TemPad ---------- */
 {let last=0,prev=null,st=0,lastHit=0;addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const v=[a.x,a.y,a.z];const now=Date.now();if(prev){const d=Math.abs(v[0]-prev[0])+Math.abs(v[1]-prev[1])+Math.abs(v[2]-prev[2]);if(d>28){if(now-lastHit>450)st=now;lastHit=now;if(now-st>=2500&&now-last>6000&&!busy()&&!document.getElementById('telar').classList.contains('on')){last=now;st=now;tempJump()}}else if(now-lastHit>450)st=0}prev=v})}
-const tempJump=()=>{const opts=SECTIONS.map(x=>x[0]).filter(s=>s!==cur&&s!=='telar'&&s!=='companeros');const to=opts[Math.floor(Math.random()*opts.length)];
-if(!prefs.comfort){document.body.classList.add('glitching');setTimeout(()=>document.body.classList.remove('glitching'),300)}if(prefs.snd&&audio()){tone(200,.25,'sawtooth',.05);tone(1200,.2,'sine',.04,.2)}if(navigator.vibrate)navigator.vibrate([60,40,60]);
-setTimeout(()=>{go(to);ach('salto');const h=Math.floor(Date.now()/36e5);if(store.get('jumpH')!==h){store.set('jumpH',h);addCR(5,'Salto temporal');addXP(5)}tivSay(['¡Salto temporal! Agárrese, agente.','Ha agitado el TemPad. Bienvenido a '+SECTIONS.find(x=>x[0]===to)[1]+'.','Uf, qué mareo. Sin cinturón de seguridad no se salta.','¡Wiii! Otra vez, otra vez.'][Math.floor(Math.random()*4)])},250)};
+const tempJump=()=>{if(document.getElementById('jumpOv'))return;const opts=SECTIONS.map(x=>x[0]).filter(s=>s!==cur&&s!=='telar'&&s!=='companeros'&&s!=='home');const to=opts[Math.floor(Math.random()*opts.length)];const nm=SECTIONS.find(x=>x[0]===to)[1];
+const o=document.createElement('div');o.id='jumpOv';o.innerHTML=`<div class="jdoor"><div class="jglow"></div><div class="jtiv">${tivSVG(70)}</div></div><div class="jtxt">SALTO TEMPORAL<br><span>Destino: ${esc(nm)}</span></div>`;document.body.appendChild(o);
+if(prefs.snd&&audio()){tone(180,.5,'sawtooth',.05);tone(360,.4,'sine',.04,.25);tone(1200,.25,'sine',.04,.6)}if(navigator.vibrate)navigator.vibrate([60,40,60,40,120]);if(!prefs.comfort){document.body.classList.add('glitching');setTimeout(()=>document.body.classList.remove('glitching'),300)}
+setTimeout(()=>{go(to);o.classList.add('out')},1100);setTimeout(()=>{o.remove();ach('salto');const h=Math.floor(Date.now()/36e5);if(store.get('jumpH')!==h){store.set('jumpH',h);addCR(5,'Salto temporal');addXP(5)}tivSay(['¡Salto temporal completado! Bienvenido a '+nm+'.','Uf, qué mareo. Hemos aterrizado en '+nm+'.','¡Wiii! Otra vez, otra vez. Estamos en '+nm+'.','Puerta temporal cerrada. Destino: '+nm+'.'][Math.floor(Math.random()*4)])},1600)};
 
 /* ---------- secretos ---------- */
 const SECRETS={reloj:'El reloj nervioso',excelsior:'¡Excelsior!',permanece:'El que permanece',ygg:'Contestador de Yggdrasil',nexus:'La hora Nexus',gira:'TIV mareado',minutos:'Señorita Minutos',croqueta:'Croquetas de la ACM'};
@@ -15713,6 +15718,7 @@ new MutationObserver(()=>{const g=GRP[cur]||cur;document.querySelectorAll('#rail
 document.addEventListener('click',e=>{if(e.target.closest('#radGo')){setTimeout(()=>{const p=$('#radPanel');if(p&&RAD.on){p.style.display='';radLoop();radList();p.scrollIntoView({behavior:'smooth',block:'start'})}},50)}});
 MANUAL.splice(1,0,['Dónde está cada cosa','La barra lateral tiene menos botones (en el Menú de acceso siguen todos): el Archivo de producciones y la Cronología oficial están juntos (elija arriba entre los dos); el Registro de sujetos, las Organizaciones y el Inventario multiversal también (elija arriba); las Incidencias temporales están dentro de Multiverso y variantes, debajo del mapa de la línea; y el Bastón de poda está en Gadgets de la ACM.']);
 NEWS.unshift(['22/12/2026','Terminal reorganizado',['Gadgets de la ACM tiene icono propio: un maletín de herramientas.','El salto temporal al agitar el móvil es menos sensible: hay que agitarlo con fuerza unos 2,5 segundos seguidos.','Archivo de producciones y Cronología oficial ahora están en la misma sección: elija arriba entre los dos.','Registro de sujetos, Organizaciones e Inventario multiversal, juntos en una sección con pestañas.','Las Incidencias temporales están dentro de Multiverso y variantes, debajo del mapa de la línea.','En Gadgets de la ACM, el radar, el bastón y el salto temporal están a la misma altura. Las secciones agrupadas ya no tienen botón en la barra lateral, pero siguen en el Menú de acceso.']]);
+NEWS.unshift(['22/12/2026','Salto temporal',['El salto temporal ahora se ve: se abre una puerta temporal con TIV girando y el destino del salto, y después aparece la sección. Funciona igual desde Gadgets que agitando el móvil.']]);
 
 /* ---------- inicio ---------- */
 const applyComfort=()=>{document.body.classList.toggle('comfort',!!prefs.comfort);$('#scan').style.display=(!prefs.comfort&&prefs.scan)?'':'none'};
