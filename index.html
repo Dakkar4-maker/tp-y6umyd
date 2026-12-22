@@ -15161,7 +15161,7 @@ const bossAlert=()=>{const B=bossNow();if(!B)return;const seen=store.get('bossSe
 const ov=document.createElement('div');ov.id='bossAl';ov.innerHTML=`<div class="balbox"><div class="balh">⚠ ALERTA MULTIVERSAL · NIVEL OMEGA ⚠</div><div class="row" style="align-items:center;gap:14px">${bossSVG(B.b,90)}<div><div class="ct" style="font-size:30px;color:#ff4a2a">${esc(B.b[1])}</div><div style="font-size:19px">${esc(B.b[2])}</div><div class="sub" style="margin-top:4px">Recompensa: <b style="color:#ffd23b">${B.b[3]} ◈</b> · ventana de ${Math.ceil((B.end-Date.now())/60000)} min</div></div></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" id="balNo">Más tarde</button><button class="btn p" id="balGo">Aceptar misión</button></div></div>`;document.body.appendChild(ov);
 let n=0;const siren=()=>{if(!document.getElementById('bossAl')||n++>5)return;tone(660,.25,'square',.04);tone(880,.25,'square',.04,.28);setTimeout(siren,700)};siren();
 ov.onclick=e=>{if(e.target.id==='balNo')ov.remove();if(e.target.id==='balGo'){ov.remove();bossFight(B)}}};
-{const w=setInterval(()=>{const B=$('#boot');if(B&&B.style.display==='none'&&!document.getElementById('invGate')){clearInterval(w);setTimeout(bossAlert,2500)}},1500)}
+{const w=setInterval(()=>{const B=$('#boot');if(B&&B.style.display==='none'&&!document.getElementById('invGate')&&!window.__newsWait&&!document.getElementById('opsOv')){clearInterval(w);setTimeout(bossAlert,2500)}},1500)}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-game]');if(g){playGame(g.dataset.game);return}if(e.target.closest('[data-boss]')){const B=bossNow();if(B)bossFight(B)}});
 
 /* ---------- motor de las consolas ---------- */
@@ -15283,7 +15283,7 @@ const crashFX=()=>{if(MT().fixed)return;const ov=document.createElement('div');o
 const L=['ERROR CRÍTICO 0xD00M','> Buscando Yggdrasil... NO RESPONDE','> Conexión con la AVT... PERDIDA','> Universos detectados: 1 (Battleworld)','> Integridad del sistema: 23 %','> Arrancando en modo de emergencia...'];let i=0;
 const nx=()=>{if(!document.getElementById('crashOv'))return;if(i<L.length){const d=document.createElement('div');d.textContent=L[i];if(i===0)d.className='crbig';$('#crT').appendChild(d);if(prefs.snd&&audio()){i===0?tone(120,.5,'sawtooth',.06):tone(300+i*60,.05,'square',.03)}i++;setTimeout(nx,i===1?900:520)}else{document.body.classList.add('glitching');setTimeout(()=>{document.body.classList.remove('glitching');$('#crB').style.display='block';SFX.alert()},500)}};nx();
 ov.onclick=e=>{if(e.target.id==='crLater'){ov.remove()}if(e.target.id==='crGo'){ov.remove();go('misiones')}}};
-{const w=setInterval(()=>{const B=$('#boot');if(B&&B.style.display==='none'&&!document.getElementById('invGate')){clearInterval(w);setTimeout(crashFX,700)}},800)}
+{const w=setInterval(()=>{const B=$('#boot');if(B&&B.style.display==='none'&&!document.getElementById('invGate')&&!window.__newsWait&&!document.getElementById('opsOv')){clearInterval(w);setTimeout(crashFX,700)}},800)}
 
 /* ---------- centro de reparación (en Misiones) ---------- */
 const repBox2=()=>{const m=MT();if(m.fixed)return `<div class="box" style="border-color:#9dff8a"><div class="row" style="align-items:center"><div style="flex:1"><div class="ct" style="color:#9dff8a">✓ Terminal reparado</div><div class="sub">El TemPad funciona con normalidad en la era de Battleworld.</div></div></div></div>`;
@@ -15329,7 +15329,7 @@ setTimeout(()=>albumCheck(),4000);window.__acmCards=()=>CARDS;
 const dayN=d=>Math.round(new Date(d+'T12:00:00')/864e5);
 const hashS=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h};
 const rngS=seed=>{let h=hashS(seed)||1;return ()=>{h=(Math.imul(h,1103515245)+12345)>>>0;return h/4294967296}};
-const busy=()=>!!document.querySelector('#gameOv,#crashOv,#bossAl,#repOv,#opsOv,#invGate')||$('#boot').style.display!=='none';
+const busy=()=>!!window.__newsWait||!!document.querySelector('#gameOv,#crashOv,#bossAl,#repOv,#opsOv,#invGate')||$('#boot').style.display!=='none';
 const opsOv=(html,cls)=>{const o=document.createElement('div');o.id='opsOv';o.innerHTML=`<div class="opsbox ${cls||''}">${html}</div>`;document.body.appendChild(o);return o};
 
 /* ---------- logros y cosméticos nuevos ---------- */
@@ -15650,9 +15650,9 @@ const NEWS=[['22/12/2026','Cuenta atrás',['TIV le recordará de vez en cuando c
 VIEW.manual=()=>`<div class="row"><h1>Manual del agente</h1></div>
 <h2>Novedades</h2>${NEWS.map(([d,t,l],i)=>`<details class="box" ${i===0?'open':''} style="margin-bottom:6px"><summary><b style="color:#ffd23b">${d}</b> · ${esc(t)}</summary><ul style="font-size:18px;margin:6px 0">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
 <h2>Cómo funciona cada cosa</h2>${MANUAL.map(([t,d])=>`<details class="box" style="margin-bottom:6px"><summary class="ct">${esc(t)}</summary><div style="font-size:18px;margin-top:4px;line-height:1.3">${esc(d)}</div></details>`).join('')}`;
-{const NK=n=>n[0]+' · '+n[1];const w=setInterval(()=>{if(busy())return;clearInterval(w);const seen=store.get('newsSeen',null);let idx=NEWS.findIndex(n=>NK(n)===seen);if(idx<0&&seen==='22/12/2026')idx=NEWS.findIndex(n=>n[1]==='Gran actualización');
-const list=seen==null?NEWS.slice(0,1):idx<0?NEWS.slice(0,1):NEWS.slice(0,idx);store.set('newsSeen',NK(NEWS[0]));if(!list.length)return;
-setTimeout(()=>{if(busy())return;const o=opsOv(`<div class="opsh">NOVEDADES DEL TERMINAL${list.length>1?' · '+list.length+' actualizaciones':''}</div>${list.map(n=>`<div style="text-align:left;margin-top:6px"><b style="color:#ffd23b">${esc(n[0])} · ${esc(n[1])}</b><ul style="font-size:18px;margin:2px 0">${n[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="opsOk">Cerrar</button><button class="btn p" id="nwMan">Ver el manual</button></div>`);o.querySelector('#opsOk').onclick=()=>o.remove();o.querySelector('#nwMan').onclick=()=>{o.remove();go('manual')}},1500)},3000)}
+window.__newsWait=true;{const NK=n=>n[0]+' · '+n[1];const w=setInterval(()=>{const B=$('#boot');if(!B||B.style.display!=='none'||document.getElementById('invGate'))return;clearInterval(w);const seen=store.get('newsSeen',null);let idx=NEWS.findIndex(n=>NK(n)===seen);if(idx<0&&seen==='22/12/2026')idx=NEWS.findIndex(n=>n[1]==='Gran actualización');
+const list=seen==null?NEWS.slice(0,1):idx<0?NEWS.slice(0,1):NEWS.slice(0,idx);store.set('newsSeen',NK(NEWS[0]));if(!list.length){window.__newsWait=false;return}
+const o=opsOv(`<div class="opsh">NOVEDADES DEL TERMINAL${list.length>1?' · '+list.length+' actualizaciones':''}</div>${list.map(n=>`<div style="text-align:left;margin-top:6px"><b style="color:#ffd23b">${esc(n[0])} · ${esc(n[1])}</b><ul style="font-size:18px;margin:2px 0">${n[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<div class="row" style="justify-content:center;gap:10px"><button class="btn" id="opsOk">Entrar al terminal</button><button class="btn p" id="nwMan">Ver el manual</button></div>`);o.style.zIndex=99;o.style.background='#050200';const done=()=>{o.remove();window.__newsWait=false};o.querySelector('#opsOk').onclick=done;o.querySelector('#nwMan').onclick=()=>{done();go('manual')}},150)}
 
 /* ================= Puntuaciones de producciones (5 estrellas, medias) ================= */
 const RT=()=>store.get('rates',{});
